@@ -1,7 +1,7 @@
 /* Homepage landing (index.html only). Clean corporate look on white. */
 
 /* ---------- hero ---------- */
-.l-hero{position:relative;overflow:hidden;padding:clamp(48px,7vw,104px) max(5vw,18px) clamp(56px,7vw,100px);background:var(--bg)}
+.l-hero{position:relative;overflow:hidden;padding:clamp(48px,7vw,104px) max(5vw,18px) clamp(16px,3vw,40px);background:var(--bg)}
 .l-glow{position:absolute;inset:-20% -10% auto auto;width:min(900px,90vw);height:700px;pointer-events:none;
   background:radial-gradient(closest-side,color-mix(in srgb,var(--c2) 13%,transparent),transparent 70%),
              radial-gradient(closest-side at 30% 70%,color-mix(in srgb,var(--c1) 11%,transparent),transparent 70%);filter:blur(10px)}
@@ -41,17 +41,6 @@
   .l-portrait-wrap{max-width:340px;margin-top:10px}
   .l-badge.b1{left:-8px}.l-badge.b2{right:-8px}.l-badge.b3{left:-4px}
 }
-
-/* ---------- stats ---------- */
-.l-stats-band{padding:0 max(5vw,18px)}
-.l-stats{list-style:none;margin:0 auto;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border:1px solid var(--line);border-radius:20px;background:var(--paper);box-shadow:var(--shadow)}
-.l-stats li{padding:26px 26px 24px;border-left:1px solid var(--line)}
-.l-stats li:first-child{border-left:0}
-.l-stats b{display:block;font:700 clamp(30px,3.2vw,40px)/1 var(--serif);letter-spacing:-.02em;color:var(--ink)}
-.l-stats b span{font-size:.6em;color:var(--accent);margin-left:2px}
-.l-stats small{display:block;margin-top:10px;font:500 14px/1.45 var(--sans);color:var(--soft)}
-@media(max-width:900px){.l-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.l-stats li:nth-child(3){border-left:0}.l-stats li:nth-child(n+3){border-top:1px solid var(--line)}}
-@media(max-width:480px){.l-stats{grid-template-columns:minmax(0,1fr)}.l-stats li{border-left:0!important}.l-stats li+li{border-top:1px solid var(--line)}}
 
 /* ---------- section heads ---------- */
 .l-head{max-width:46em;margin-bottom:34px}

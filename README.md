@@ -9,6 +9,7 @@ Plain HTML, CSS and JavaScript: no build step, no framework.
 index.html              Homepage (hero, about, featured PhD proposal, Profile and CV cards)
 profile/index.html      Profile: position, supervisors, news, hobbies, gallery, contact
                         (photos go in assets/img/; see the HTML comments for where)
+                        (the homepage uses resized copies in assets/img/home/)
 cv/index.html           CV (placeholder, to be filled in)
 phd-proposal/
   index.html            PhD proposal with two versions:

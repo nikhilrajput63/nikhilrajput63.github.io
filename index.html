@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nikhil · Speech Technology Research</title>
+<meta name="description" content="Personal academic homepage: research on multi-speaker speech recognition and speaker diarisation, with my PhD research proposal.">
+<meta property="og:title" content="Nikhil · Speech Technology Research">
+<meta property="og:description" content="Who said what: research on multi-speaker speech recognition and speaker diarisation.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,500;0,7..72,600;0,7..72,700;1,7..72,400;1,7..72,500&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23141722'/%3E%3Cpath d='M7 11h12M7 16h18M7 21h9' stroke='%2373a6ff' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+<script src="assets/js/head.js"></script>
+<link rel="stylesheet" href="assets/css/site.css">
+<link rel="stylesheet" href="assets/css/home.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar">
+  <div class="wrap">
+    <!-- To show your full name, edit the brand text below and the <title>. -->
+    <a class="brand" href="./"><span class="mono">N</span>Nikhil</a>
+    <nav class="nav" aria-label="Main">
+      <a href="./" aria-current="page">Home</a>
+      <a href="profile/">Profile</a>
+      <a href="phd-proposal/">PhD Proposal</a>
+      <a href="cv/">CV</a>
+    </nav>
+    <div class="tools">
+      <button class="iconbtn" id="motion-btn" type="button" aria-pressed="false" title="Pause or play the animations"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><rect x="3" y="3" width="3.4" height="10" rx="1"/><rect x="9.6" y="3" width="3.4" height="10" rx="1"/></svg><span>Pause motion</span></button>
+      <button class="iconbtn" id="theme-btn" type="button" aria-label="Switch light or dark theme" title="Light or dark"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 1.5a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13Zm0 1.6v9.8a4.9 4.9 0 0 1 0-9.8Z"/></svg></button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+<section class="band hero-home">
+  <div class="wrap">
+    <div>
+      <p class="hello" data-reveal>Hi, I'm Nikhil. I work on speaker diarisation.</p>
+      <h1 data-reveal style="--d:1">Teaching machines to hear <em>who said what</em>, even when people talk at once.</h1>
+      <p class="lede" data-reveal style="--d:2">My current research is speaker diarisation: finding who spoke when in meetings, interviews and consultations. In my PhD I extend it to multi-speaker speech recognition, where diarisation and speech recognition learn together in one compact network that also writes down what each person says.</p>
+      <div class="cta-row" data-reveal style="--d:3">
+        <a class="btn" href="phd-proposal/">Read my PhD proposal <span class="arr" aria-hidden="true">→</span></a>
+        <a class="btn ghost" href="#about">About my research</a>
+      </div>
+    </div>
+    <svg class="lanes-art" viewBox="0 0 480 330" role="img" aria-label="Illustration: a mixed recording with overlapping voices is pulled apart into three speaker lanes.">
+      <text class="lab" x="0" y="22">One recording, three voices</text>
+      <g id="home-wave" class="wave" stroke-width="2" stroke-linecap="round"></g>
+      <path class="guide split" d="M60 112 V300" stroke="var(--accent)" stroke-width="1.5" fill="none"/>
+      <text class="lab" x="70" y="132">pulled apart, one lane per speaker</text>
+      <line class="guide" x1="0" y1="180" x2="480" y2="180"/>
+      <line class="guide" x1="0" y1="230" x2="480" y2="230"/>
+      <line class="guide" x1="0" y1="280" x2="480" y2="280"/>
+      <line class="ln" stroke="var(--s1)" x1="12" y1="180" x2="150" y2="180" style="--len:140;--i:0"/>
+      <line class="ln" stroke="var(--s1)" x1="262" y1="180" x2="390" y2="180" style="--len:130;--i:3"/>
+      <line class="ln" stroke="var(--s2)" x1="122" y1="230" x2="282" y2="230" style="--len:162;--i:1"/>
+      <line class="ln" stroke="var(--s2)" x1="372" y1="230" x2="468" y2="230" style="--len:98;--i:4"/>
+      <line class="ln" stroke="var(--s3)" x1="212" y1="280" x2="302" y2="280" style="--len:92;--i:2"/>
+      <text class="lab" x="0" y="168" style="fill:var(--s1)">Speaker 1</text>
+      <text class="lab" x="0" y="218" style="fill:var(--s2)">Speaker 2</text>
+      <text class="lab" x="0" y="268" style="fill:var(--s3)">Speaker 3</text>
+    </svg>
+  </div>
+</section>
+
+<section class="band tint" id="about">
+  <div class="wrap about">
+    <div data-reveal>
+      <p class="eyebrow">About</p>
+      <h2>Research focus</h2>
+      <p><b>Today: speaker diarisation.</b> My current work is on end-to-end diarisation, answering "who spoke when" in recordings where people interrupt, agree over each other and change turns quickly. I work with attractor models such as DiaPer and state-space diarisers such as ConBiMamba.</p>
+      <p><b>Next: joint diarisation and speech recognition.</b> Most systems still find the speakers and the words with separate models, so mistakes in finding the speaker are passed on to the words, and neither model can learn from the other. My PhD extends my diarisation work into multi-speaker ASR: one network, trained as a whole, small enough to run locally, and tested on low-resource languages as well as English.</p>
+      <ul class="chips" aria-label="Research interests">
+        <li>Multi-speaker ASR</li><li>Speaker diarisation</li><li>Speech foundation models</li><li>State-space models</li><li>Low-resource languages</li>
+      </ul>
+    </div>
+    <ul class="facts" data-reveal style="--d:1">
+      <li><span class="ic">01</span><span><b>Reproduced and improved DiaPer</b>, an end-to-end attractor diariser, trained on about 12,400 hours of simulated meetings. It beats the published DiaPer numbers on AMI.</span></li>
+      <li><span class="ic">02</span><span><b>Reproduced ConBiMamba</b>, a state-space diariser on WavLM features, close to its published accuracy on far-field AMI.</span></li>
+      <li><span class="ic">03</span><span><b>Running DiCoW and SE-DiCoW</b>, the state of the art in diarisation-conditioned speech recognition, as the baseline for my PhD.</span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="band" id="proposal">
+  <div class="wrap">
+    <div class="feature" data-reveal>
+      <div class="copy">
+        <p class="eyebrow">PhD research proposal</p>
+        <h2>Who Said What: one compact network for multi-speaker speech recognition</h2>
+        <p class="muted">A four-year plan to make an end-to-end attractor diariser competitive with today's best hybrid systems, place it inside the recogniser, and train both together, in English and in low-resource languages.</p>
+        <div class="cta-row">
+          <a class="btn" href="phd-proposal/#glance">Research at a Glance <span class="arr" aria-hidden="true">→</span></a>
+          <a class="btn ghost" href="phd-proposal/#detailed">Detailed Research Proposal</a>
+        </div>
+      </div>
+      <div class="side" aria-label="The four contributions">
+        <a class="contrib k1" href="phd-proposal/#c1-card" style="text-decoration:none;color:inherit"><b>C1</b><span>A stronger attractor diariser, closer to state of the art</span></a>
+        <a class="contrib k2" href="phd-proposal/#c2-card" style="text-decoration:none;color:inherit"><b>C2</b><span>Diarisation and recognition trained together</span></a>
+        <a class="contrib k3" href="phd-proposal/#c3-card" style="text-decoration:none;color:inherit"><b>C3</b><span>A compact model for practical use</span></a>
+        <a class="contrib k4" href="phd-proposal/#c4-card" style="text-decoration:none;color:inherit"><b>C4</b><span>Extended to low-resource languages</span></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band tint" id="more">
+  <div class="wrap">
+    <p class="eyebrow">On this site</p>
+    <h2>Profile and CV</h2>
+    <div class="grid" style="margin-top:22px">
+      <a class="card soon" href="profile/" data-reveal style="text-decoration:none;color:inherit"><span class="tag">Coming soon</span><h3>Profile <span aria-hidden="true">→</span></h3><p>Background, research interests and contact.</p></a>
+      <a class="card soon" href="cv/" data-reveal style="--d:1;text-decoration:none;color:inherit"><span class="tag">Coming soon</span><h3>CV <span aria-hidden="true">→</span></h3><p>Education, experience, publications and skills.</p></a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>© 2026 Nikhil</span>
+    <span><a href="profile/">Profile</a> · <a href="phd-proposal/">PhD Proposal</a> · <a href="cv/">CV</a> · <a href="https://github.com/nikhilrajput63">GitHub</a></span>
+  </div>
+</footer>
+
+<script>
+/* Mixed waveform for the homepage picture: louder where voices overlap. */
+(() => {
+  const g = document.getElementById('home-wave'); if (!g) return;
+  const segs = [[12,150],[262,390],[122,282],[372,468],[212,302]];
+  let seed = 11; const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647;
+  let d = '';
+  for (let x = 4; x <= 476; x += 4) {
+    let n = 0; for (const [a,b] of segs) if (x >= a && x <= b) n++;
+    const a = (n ? 10 + n * 11 : 2) * (0.35 + 0.65 * rnd());
+    d += `M${x} ${(62 - a).toFixed(1)}V${(62 + a).toFixed(1)}`;
+  }
+  const p = document.createElementNS('http://www.w3.org/2000/svg','path');
+  p.setAttribute('d', d); g.appendChild(p);
+})();
+</script>
+<script src="assets/js/site.js"></script>
+</body>
+</html>

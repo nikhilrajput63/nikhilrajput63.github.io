@@ -41,3 +41,12 @@
 
 .soon{border-style:dashed;box-shadow:none;background:transparent}
 .soon .tag{margin-bottom:10px}
+
+/* broader interests */
+.interests{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,24em),1fr));gap:18px}
+.ig h3{display:flex;align-items:center;gap:10px;font-size:20px;margin-bottom:14px}
+.ig .dot{width:10px;height:10px;border-radius:50%;flex:none}
+.ig ul{list-style:none;margin:0;padding:0;display:grid;gap:0}
+.ig li{display:grid;gap:2px;padding:11px 0;border-top:1px solid var(--line)}
+.ig li b{font:600 15.5px var(--sans)}
+.ig li span{font-size:15.5px;color:var(--soft);line-height:1.5}

@@ -11,6 +11,11 @@
 .portrait .hint{position:absolute;bottom:14px;left:0;right:0;text-align:center;font:500 12.5px var(--sans);color:#a6b4cd}
 .role{font:500 17px/1.5 var(--sans);color:var(--soft);margin:14px 0 0}
 .role b{color:var(--ink);font-weight:600}
+.roles{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:12px}
+.roles li{padding-left:14px;border-left:3px solid var(--c1);line-height:1.4}
+.roles li+li{border-left-color:var(--c2)}
+.roles b{display:block;font:600 17.5px/1.35 var(--sans);color:var(--ink)}
+.roles span{display:block;font:500 15px/1.45 var(--sans);color:var(--soft)}
 .links{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
 .links a{display:inline-flex;align-items:center;gap:8px;min-height:42px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--paper);color:var(--ink);text-decoration:none;font:500 14.5px var(--sans);transition:border-color .25s var(--ease),transform .25s var(--ease)}
 .links a:hover{border-color:var(--faint);transform:translateY(-1px)}

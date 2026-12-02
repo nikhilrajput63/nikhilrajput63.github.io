@@ -37,9 +37,9 @@
 <section class="band hero-home">
   <div class="wrap">
     <div>
-      <p class="hello" data-reveal>Hi, I'm Nikhil. I work on speech technology.</p>
+      <p class="hello" data-reveal>Hi, I'm Nikhil. I work on speaker diarisation.</p>
       <h1 data-reveal style="--d:1">Teaching machines to hear <em>who said what</em>, even when people talk at once.</h1>
-      <p class="lede" data-reveal style="--d:2">My research is about conversations with several speakers: meetings, interviews and consultations. I build models that find who is speaking and when (speaker diarisation) and write down what each person says (speech recognition), and I want both to learn together in one compact network.</p>
+      <p class="lede" data-reveal style="--d:2">My current research is speaker diarisation: finding who spoke when in meetings, interviews and consultations. In my PhD I extend it to multi-speaker speech recognition, where diarisation and speech recognition learn together in one compact network that also writes down what each person says.</p>
       <div class="cta-row" data-reveal style="--d:3">
         <a class="btn" href="phd-proposal/">Read my PhD proposal <span class="arr" aria-hidden="true">→</span></a>
         <a class="btn ghost" href="#about">About my research</a>
@@ -70,8 +70,8 @@
     <div data-reveal>
       <p class="eyebrow">About</p>
       <h2>Research focus</h2>
-      <p>Speech recognisers are now very good at one clear voice. Real conversations are harder: people interrupt, agree over each other and change turns quickly. Today most systems handle this with a chain of separate models, so mistakes in finding the speaker are passed on to the words, and neither model can learn from the other.</p>
-      <p>I study how to join speaker diarisation and speech recognition into one network that is trained as a whole, stays small enough to run locally, and carries over to languages with little conversational data, starting with German.</p>
+      <p><b>Today: speaker diarisation.</b> My current work is on end-to-end diarisation, answering "who spoke when" in recordings where people interrupt, agree over each other and change turns quickly. I work with attractor models such as DiaPer and state-space diarisers such as ConBiMamba.</p>
+      <p><b>Next: joint diarisation and speech recognition.</b> Most systems still find the speakers and the words with separate models, so mistakes in finding the speaker are passed on to the words, and neither model can learn from the other. My PhD extends my diarisation work into multi-speaker ASR: one network, trained as a whole, small enough to run locally, and tested on German as well as English.</p>
       <ul class="chips" aria-label="Research interests">
         <li>Multi-speaker ASR</li><li>Speaker diarisation</li><li>Speech foundation models</li><li>State-space models</li><li>Low-resource languages</li>
       </ul>

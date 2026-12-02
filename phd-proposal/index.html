@@ -46,13 +46,13 @@
   <div class="wrap">
     <p class="eyebrow" data-reveal>PhD Research Proposal · Speech Technology</p>
     <h1 data-reveal style="--d:1">Who Said What: one compact network that finds the speakers and writes down their words</h1>
-    <p class="lede" data-reveal style="--d:2">In meetings, people interrupt, agree over each other and finish each other's sentences. This project makes an end-to-end speaker diariser strong enough to compete with today's best systems, places it inside the speech recogniser, and trains both as one model, first in English and then in German.</p>
+    <p class="lede" data-reveal style="--d:2">In meetings, people interrupt, agree over each other and finish each other's sentences. This PhD grows out of my current research on speaker diarisation and extends it to multi-speaker speech recognition. It makes an end-to-end speaker diariser strong enough to compete with today's best systems, places it inside the speech recogniser, and trains both as one model, first in English and then in German.</p>
     <!-- Add your supervisor, institution and funding programme here when they are confirmed, e.g.
          <span><b>Supervisor</b> Name</span> <span><b>Institution</b> Name</span> -->
     <div class="meta" data-reveal style="--d:3">
       <span><b>Candidate</b> Nikhil</span>
       <span><b>Duration</b> 48 months</span>
-      <span><b>Field</b> Speech and language processing</span>
+      <span><b>From</b> speaker diarisation</span><span><b>To</b> joint diarisation + ASR</span>
       <span><b>Languages</b> English, German</span>
     </div>
     <p class="view-note only-glance" data-reveal style="--d:4"><i></i>You are reading the short version. <a href="#detailed">Switch to the Detailed Research Proposal</a></p>
@@ -102,7 +102,7 @@
       <p>Speech foundation models such as Whisper and WavLM, trained on hundreds of thousands of hours of audio, now reach low word error rates on clean, single-speaker speech. Diarisation has advanced too. Classic systems cut the audio into pieces, describe each piece with a speaker embedding and cluster the embeddings. End-to-end neural diarisation (EEND) instead predicts every speaker's activity directly, so overlapping speech is part of the output. Attractor models such as EEND-EDA and DiaPer go one step further and learn one vector, an <i>attractor</i>, for each speaker in the conversation.</p>
       <p>Yet the most accurate open diarisers today, such as DiariZen, are <b>hybrid</b>: a neural network predicts local speaker activity, and then a separate speaker-embedding model and a clustering step decide who is who. And accuracy still falls when people interrupt, talk at once, or when more people join the conversation.</p>
       <h3>What is missing</h3>
-      <p>Most multi-speaker systems still run diarisation and recognition as two separate modules. That causes two problems, and attempts to merge them reveal a third.</p>
+      <p>My research so far has been on speaker diarisation (see Preliminary work). This PhD takes the next step and joins diarisation with recognition, because most multi-speaker systems still run diarisation and recognition as two separate modules. That causes two problems, and attempts to merge them reveal a third.</p>
     </div>
 
     <div class="grid" style="margin-top:8px">

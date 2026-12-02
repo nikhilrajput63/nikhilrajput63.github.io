@@ -54,3 +54,32 @@
     upd();
   }
 })();
+
+/* Email links copy the address instead of opening a mail app. */
+(() => {
+  let toast, timer;
+  const show = (msg) => {
+    if (!toast) {
+      toast = document.createElement('div');
+      toast.className = 'copy-toast'; toast.setAttribute('role', 'status'); toast.setAttribute('aria-live', 'polite');
+      document.body.appendChild(toast);
+    }
+    toast.textContent = msg; toast.classList.add('on');
+    clearTimeout(timer); timer = setTimeout(() => toast.classList.remove('on'), 2200);
+  };
+  const fallback = (text) => {
+    const t = document.createElement('textarea'); t.value = text; t.setAttribute('readonly', '');
+    t.style.cssText = 'position:fixed;top:0;left:0;opacity:0'; document.body.appendChild(t); t.select();
+    let ok = false; try { ok = document.execCommand('copy'); } catch (e) {}
+    t.remove(); return ok;
+  };
+  document.addEventListener('click', (e) => {
+    const a = e.target.closest && e.target.closest('a[href^="mailto:"]'); if (!a) return;
+    e.preventDefault();
+    const addr = decodeURIComponent(a.getAttribute('href').slice(7).split('?')[0]);
+    const done = () => show('Email copied: ' + addr);
+    const fail = () => show(fallback(addr) ? 'Email copied: ' + addr : addr);
+    if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(addr).then(done, fail); else fail();
+  });
+  document.querySelectorAll('a[href^="mailto:"]').forEach(a => { if (!a.title) a.title = 'Click to copy the email address'; });
+})();

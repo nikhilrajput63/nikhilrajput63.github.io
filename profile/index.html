@@ -97,11 +97,12 @@
 <section class="band" id="gallery">
   <div class="wrap">
     <div class="head" data-reveal><p class="eyebrow">Gallery</p><h2>Moments</h2></div>
-    <!-- Photos: upload assets/img/photo-1.jpg, photo-2.jpg, photo-3.jpg and they appear here automatically. -->
-    <div class="gallery">
-      <figure data-reveal>Photo coming soon<img src="../assets/img/photo-1.jpg" alt="Photo of Nikhil Kumar" loading="lazy" onerror="this.remove()"></figure>
-      <figure data-reveal style="--d:1">Photo coming soon<img src="../assets/img/photo-2.jpg" alt="Photo of Nikhil Kumar" loading="lazy" onerror="this.remove()"></figure>
-      <figure data-reveal style="--d:2">Photo coming soon<img src="../assets/img/photo-3.jpg" alt="Photo of Nikhil Kumar" loading="lazy" onerror="this.remove()"></figure>
+    <!-- Photos: upload assets/img/photo-1.jpg, photo-2.jpg, photo-3.jpg ... (up to photo-24.jpg).
+         Every photo that exists is shown automatically, in number order. -->
+    <div class="gallery" id="gallery-grid">
+      <figure data-reveal>Photo coming soon</figure>
+      <figure data-reveal style="--d:1">Photo coming soon</figure>
+      <figure data-reveal style="--d:2">Photo coming soon</figure>
     </div>
   </div>
 </section>
@@ -119,5 +120,27 @@
 </main>
 <footer class="foot"><div class="wrap"><span>© 2026 Nikhil Kumar</span><span><a href="../">Homepage</a> · <a href="../phd-proposal/">PhD Proposal</a> · <a href="../cv/">CV</a></span></div></footer>
 <script src="../assets/js/site.js"></script>
+<script>
+// Gallery: show every assets/img/photo-N.jpg that exists (N = 1..24), in order.
+(function(){
+  var grid=document.getElementById('gallery-grid'),MAX=24,found=[],left=MAX;
+  function done(){
+    if(!found.length)return;
+    found.sort(function(a,b){return a.n-b.n});
+    grid.innerHTML='';
+    found.forEach(function(f){
+      var fig=document.createElement('figure');fig.className='has-img';
+      var img=document.createElement('img');img.src=f.src;img.alt='Photo of Nikhil Kumar';
+      fig.appendChild(img);grid.appendChild(fig);
+    });
+  }
+  for(var n=1;n<=MAX;n++)(function(n){
+    var src='../assets/img/photo-'+n+'.jpg',im=new Image();
+    im.onload=function(){found.push({n:n,src:src});if(!--left)done()};
+    im.onerror=function(){if(!--left)done()};
+    im.src=src;
+  })(n);
+})();
+</script>
 </body>
 </html>

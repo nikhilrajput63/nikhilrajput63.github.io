@@ -34,9 +34,8 @@
 <main id="main">
 <section class="band p-top">
   <div class="wrap">
-    <!-- Photo: save it as assets/img/portrait.jpg and replace the monogram below with
-         <img src="../assets/img/portrait.jpg" alt="Nikhil Kumar"> -->
-    <div class="portrait" data-reveal><span class="mono-xl" aria-hidden="true">NK</span><span class="hint">Photo coming soon</span></div>
+    <!-- Photo: upload assets/img/portrait.jpg and it appears here automatically. -->
+    <div class="portrait" data-reveal><span class="mono-xl" aria-hidden="true">NK</span><span class="hint">Photo coming soon</span><img src="../assets/img/portrait.jpg" alt="Nikhil Kumar" onerror="this.remove()"></div>
     <div>
       <p class="eyebrow" data-reveal>Profile</p>
       <h1 data-reveal style="--d:1">Nikhil Kumar</h1>
@@ -98,12 +97,11 @@
 <section class="band" id="gallery">
   <div class="wrap">
     <div class="head" data-reveal><p class="eyebrow">Gallery</p><h2>Moments</h2></div>
-    <!-- Photos: save them as assets/img/photo-1.jpg ... and replace each placeholder text with
-         <img src="../assets/img/photo-1.jpg" alt="Short description"> -->
+    <!-- Photos: upload assets/img/photo-1.jpg, photo-2.jpg, photo-3.jpg and they appear here automatically. -->
     <div class="gallery">
-      <figure data-reveal>Photo coming soon</figure>
-      <figure data-reveal style="--d:1">Photo coming soon</figure>
-      <figure data-reveal style="--d:2">Photo coming soon</figure>
+      <figure data-reveal>Photo coming soon<img src="../assets/img/photo-1.jpg" alt="Photo of Nikhil Kumar" loading="lazy" onerror="this.remove()"></figure>
+      <figure data-reveal style="--d:1">Photo coming soon<img src="../assets/img/photo-2.jpg" alt="Photo of Nikhil Kumar" loading="lazy" onerror="this.remove()"></figure>
+      <figure data-reveal style="--d:2">Photo coming soon<img src="../assets/img/photo-3.jpg" alt="Photo of Nikhil Kumar" loading="lazy" onerror="this.remove()"></figure>
     </div>
   </div>
 </section>

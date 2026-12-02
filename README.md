@@ -6,7 +6,9 @@ Plain HTML, CSS and JavaScript: no build step, no framework.
 ## Structure
 
 ```
-index.html              Homepage (hero, about, featured PhD proposal, "more to come")
+index.html              Homepage (hero, about, featured PhD proposal, Profile and CV cards)
+profile/index.html      Profile (placeholder, to be filled in)
+cv/index.html           CV (placeholder, to be filled in)
 phd-proposal/
   index.html            PhD proposal with two versions:
                         #glance   = Research at a Glance (default)

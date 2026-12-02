@@ -146,8 +146,8 @@
         </defs>
         <!-- Row A: hybrid -->
         <text class="zone" x="10" y="22" style="fill:var(--bad)">HYBRID PIPELINE · e.g. DiariZen, pyannote</text>
-        <g class="pop" style="--i:0"><rect class="box" x="10" y="40" width="96" height="74" rx="12"/><use href="#wv" x="26" y="52" width="64" height="24"/><text class="t" x="58" y="100" text-anchor="middle">Meeting audio</text></g>
-        <g class="pop" style="--i:1"><rect class="box" x="134" y="40" width="176" height="74" rx="12"/><text class="t" x="222" y="68" text-anchor="middle">WavLM + Conformer</text><text class="s" x="222" y="87" text-anchor="middle">local powerset activity</text><text class="s" x="222" y="103" text-anchor="middle">≤ 2 speakers at the same time</text></g>
+        <g class="pop" style="--i:0"><rect class="box" x="10" y="40" width="96" height="74" rx="12"/><use href="#wv" x="26" y="52" width="64" height="24"/><text class="t" x="58" y="100" text-anchor="middle">Audio</text></g>
+        <g class="pop" style="--i:1"><rect class="box" x="134" y="40" width="176" height="74" rx="12"/><text class="t" x="222" y="68" text-anchor="middle">WavLM + Conformer</text><text class="s" x="222" y="87" text-anchor="middle">local powerset activity</text><text class="s" x="222" y="103" text-anchor="middle">≤ 2 speakers at once</text></g>
         <g class="pop" style="--i:2"><rect x="338" y="40" width="176" height="74" rx="12" fill="url(#hatch)" stroke="var(--bad)" stroke-width="1.5" stroke-dasharray="5 4"/><text class="t" x="426" y="68" text-anchor="middle">ResNet34 / ECAPA</text><text class="s" x="426" y="87" text-anchor="middle">separate speaker-</text><text class="s" x="426" y="103" text-anchor="middle">embedding model</text></g>
         <g class="pop" style="--i:3"><rect x="542" y="40" width="150" height="74" rx="12" fill="url(#hatch)" stroke="var(--bad)" stroke-width="1.5" stroke-dasharray="5 4"/><text class="t" x="617" y="68" text-anchor="middle">VBx clustering</text><text class="s" x="617" y="87" text-anchor="middle">groups embeddings</text><text class="s" x="617" y="103" text-anchor="middle">into speakers</text></g>
         <g class="pop" style="--i:4"><rect class="box" x="720" y="40" width="150" height="74" rx="12"/><text class="t" x="795" y="68" text-anchor="middle">Who spoke when</text><text class="s" x="795" y="87" text-anchor="middle">hard labels,</text><text class="s" x="795" y="103" text-anchor="middle">no speaker vector</text></g>
@@ -164,14 +164,14 @@
 
         <!-- Row B: attractor -->
         <text class="zone" x="10" y="214" style="fill:var(--c1)">END-TO-END ATTRACTOR DIARISER · improved DiaPer (C1)</text>
-        <g class="pop" style="--i:5"><rect class="box" x="10" y="232" width="96" height="74" rx="12"/><use href="#wv" x="26" y="244" width="64" height="24"/><text class="t" x="58" y="292" text-anchor="middle">Meeting audio</text></g>
+        <g class="pop" style="--i:5"><rect class="box" x="10" y="232" width="96" height="74" rx="12"/><use href="#wv" x="26" y="244" width="64" height="24"/><text class="t" x="58" y="292" text-anchor="middle">Audio</text></g>
         <g class="pop" style="--i:6"><rect class="box" x="134" y="232" width="176" height="74" rx="12" style="stroke:var(--c1)"/><text class="t" x="222" y="260" text-anchor="middle">WavLM features</text><text class="s" x="222" y="279" text-anchor="middle">learned weighted sum</text><text class="s" x="222" y="295" text-anchor="middle">of layers</text></g>
         <g class="pop" style="--i:7"><rect class="box" x="338" y="232" width="176" height="74" rx="12" style="stroke:var(--c1)"/><text class="t" x="426" y="260" text-anchor="middle">State-space encoder</text><text class="s" x="426" y="279" text-anchor="middle">BiMamba · ConBiMamba</text><text class="s" x="426" y="295" text-anchor="middle">· Mamba-2</text></g>
         <g class="pop" style="--i:8"><rect class="box" x="542" y="232" width="150" height="74" rx="12" style="stroke:var(--c1)"/><text class="t" x="617" y="260" text-anchor="middle">Perceiver</text><text class="t" x="617" y="277" text-anchor="middle">attractors</text>
           <circle cx="589" cy="293" r="5" fill="var(--s1)"/><circle cx="607" cy="293" r="5" fill="var(--s2)"/><circle cx="625" cy="293" r="5" fill="var(--s3)"/><circle cx="643" cy="293" r="5" fill="none" stroke="var(--faint)" stroke-dasharray="2 2"/></g>
-        <g class="pop" style="--i:9"><rect class="box" x="720" y="232" width="150" height="74" rx="12" style="stroke:var(--c1)"/><text class="t" x="795" y="254" text-anchor="middle">Speaker activities</text>
-          <rect x="738" y="264" width="52" height="6" rx="3" fill="var(--s1)"/><rect x="800" y="264" width="40" height="6" rx="3" fill="var(--s1)"/>
-          <rect x="770" y="277" width="60" height="6" rx="3" fill="var(--s2)"/><rect x="790" y="290" width="40" height="6" rx="3" fill="var(--s3)"/></g>
+        <g class="pop" style="--i:9"><rect class="box" x="720" y="232" width="150" height="74" rx="12" style="stroke:var(--c1)"/><text class="t" x="795" y="258" text-anchor="middle">Speaker activities</text>
+          <rect x="742" y="268" width="50" height="6" rx="3" fill="var(--s1)"/><rect x="802" y="268" width="46" height="6" rx="3" fill="var(--s1)"/>
+          <rect x="772" y="280" width="58" height="6" rx="3" fill="var(--s2)"/><rect x="792" y="292" width="40" height="6" rx="3" fill="var(--s3)"/></g>
         <path class="arrow flow" d="M106 269H130" marker-end="url(#ah)"/><path class="arrow flow" d="M310 269H334" marker-end="url(#ah)"/><path class="arrow flow" d="M514 269H538" marker-end="url(#ah)"/><path class="arrow flow" d="M692 269H716" marker-end="url(#ah)"/>
         <!-- full gradient -->
         <path class="grad-flow" d="M795 310V332H222V312" fill="none" stroke="var(--c1)" stroke-width="2" marker-end="url(#ah-c1)"/>
@@ -356,7 +356,7 @@
         <text class="zone" x="20" y="274" style="fill:var(--c2)">PROPOSED · ONE NETWORK, TRAINED TOGETHER</text>
         <g class="pop" style="--i:4"><rect class="box" x="20" y="384" width="90" height="64" rx="12"/><use href="#wv" x="37" y="394" width="56" height="21"/><text class="t" x="65" y="436" text-anchor="middle">Audio</text></g>
         <g class="pop" style="--i:5"><rect x="140" y="350" width="170" height="132" rx="12" fill="url(#enc)" stroke="var(--line)" stroke-width="1.5"/>
-          <g class="slabs"><rect x="284" y="364" width="18" height="5" rx="2"/><rect x="284" y="373" width="18" height="5" rx="2"/><rect x="284" y="382" width="18" height="5" rx="2"/><rect x="284" y="391" width="18" height="5" rx="2"/></g><text class="t" x="225" y="386" text-anchor="middle">WavLM</text><text class="t" x="225" y="404" text-anchor="middle">lower layers</text><text class="s" x="225" y="426" text-anchor="middle">shared, run once</text><text class="s" x="225" y="442" text-anchor="middle">per window</text>
+          <g class="slabs"><rect x="282" y="448" width="18" height="4" rx="2"/><rect x="282" y="455" width="18" height="4" rx="2"/><rect x="282" y="462" width="18" height="4" rx="2"/><rect x="282" y="469" width="18" height="4" rx="2"/></g><text class="t" x="225" y="386" text-anchor="middle">WavLM</text><text class="t" x="225" y="404" text-anchor="middle">lower layers</text><text class="s" x="225" y="426" text-anchor="middle">shared, run once</text><text class="s" x="225" y="442" text-anchor="middle">per window</text>
           <circle cx="142" cy="352" r="12" fill="var(--ink)"/><text x="142" y="357" text-anchor="middle" style="fill:var(--bg);font-weight:700;font-size:12px">1</text></g>
         <g class="pop" style="--i:6"><rect class="box" x="350" y="296" width="190" height="90" rx="12" style="stroke:var(--c1);stroke-width:2"/>
           <text class="t" x="445" y="326" text-anchor="middle">Improved DiaPer (C1)</text><text class="s" x="445" y="345" text-anchor="middle">state-space encoder +</text><text class="s" x="445" y="361" text-anchor="middle">Perceiver attractors, up to 10</text>
@@ -368,7 +368,7 @@
         <g class="pop" style="--i:8">
           <rect class="box" x="566" y="434" width="220" height="96" rx="12" opacity=".5"/><rect class="box" x="558" y="428" width="220" height="96" rx="12" opacity=".75"/>
           <rect x="550" y="422" width="220" height="96" rx="12" fill="url(#enc)" stroke="var(--line)" stroke-width="1.5"/>
-          <g class="slabs"><rect x="732" y="434" width="28" height="5" rx="2"/><rect x="732" y="443" width="28" height="5" rx="2"/><rect x="732" y="452" width="28" height="5" rx="2"/></g><text class="t" x="650" y="452" text-anchor="middle">FDDT + WavLM</text><text class="t" x="650" y="470" text-anchor="middle">upper layers</text><text class="s" x="650" y="490" text-anchor="middle">run once per speaker</text>
+          <g class="slabs"><rect x="742" y="492" width="18" height="4" rx="2"/><rect x="742" y="499" width="18" height="4" rx="2"/><rect x="742" y="506" width="18" height="4" rx="2"/></g><text class="t" x="660" y="452" text-anchor="middle">FDDT + WavLM</text><text class="t" x="660" y="470" text-anchor="middle">upper layers</text><text class="s" x="660" y="490" text-anchor="middle">run once per speaker</text>
           <circle cx="552" cy="424" r="12" fill="var(--ink)"/><text x="552" y="429" text-anchor="middle" style="fill:var(--bg);font-weight:700;font-size:12px">4</text></g>
         <g class="pop" style="--i:9"><rect class="box" x="814" y="422" width="146" height="96" rx="12"/>
           <text class="t" x="887" y="452" text-anchor="middle">CTC + attention</text><text class="t" x="887" y="470" text-anchor="middle">decoder</text><text class="s" x="887" y="490" text-anchor="middle">words + timings</text>
@@ -457,7 +457,7 @@
         <div class="grow"><div class="nm">ConBiMamba, WavLM<small>our reproduction</small></div><div class="bk"><i style="--v:18.3;--i:1;background:var(--faint)"></i><span class="target-line"></span></div><div class="v">18.3</div></div>
         <div class="grow"><div class="nm">ConBiMamba, WavLM<small>published</small></div><div class="bk"><i style="--v:16.7;--i:2;background:var(--faint)"></i><span class="target-line"></span></div><div class="v">16.7</div></div>
         <div class="grow"><div class="nm">DiariZen, WavLM fine-tuned<small>published, hybrid state of the art</small></div><div class="bk"><i style="--v:15.4;--i:3;background:var(--ink)"></i><span class="target-line"></span></div><div class="v">15.4</div></div>
-        <div class="axis"><span></span><div><span>0</span><span>15</span><span>30</span><span>45</span></div><span></span></div>
+        <div class="axis"><span></span><div><span style="left:0">0</span><span style="left:33.333%">15</span><span style="left:66.667%">30</span><span style="left:100%">45</span></div><span></span></div>
       </div>
       <figcaption>Our two reproductions differ mainly in their features and frame encoder, and the WavLM + state-space system is far ahead on far-field audio. That is the evidence behind C1: bring those two ingredients into the attractor diariser, while keeping what makes it trainable.</figcaption>
     </figure>

@@ -38,7 +38,12 @@
     const io = new IntersectionObserver(es => {
       for (const e of es) if (e.isIntersecting) {
         links.forEach(a => a.classList.remove('on'));
-        (byId.get(e.target.id) || []).forEach(a => { a.classList.add('on'); a.scrollIntoView({ block: 'nearest', inline: 'nearest' }); });
+        (byId.get(e.target.id) || []).forEach(a => {
+          a.classList.add('on');
+          // Scroll only the table of contents sideways; never move the page itself.
+          const toc = a.parentElement;
+          if (toc.offsetParent) toc.scrollTo({ left: a.offsetLeft - toc.clientWidth / 2 + a.offsetWidth / 2, behavior: 'auto' });
+        });
       }
     }, { rootMargin: '-35% 0px -60% 0px' });
     byId.forEach((_, id) => { const s = document.getElementById(id); if (s) io.observe(s); });
@@ -109,11 +114,9 @@
       const dur = Math.max(1.6, len / (back ? 170 : 110));
       const col = back ? (getComputedStyle(p).stroke || 'var(--c2)') : 'var(--accent)';
       for (let i = 0; i < n; i++) {
-        const c = document.createElementNS(NS, 'circle');
+        const c = document.createElementNS(NS, 'g');
         c.setAttribute('class', 'pt');
-        c.setAttribute('r', back ? 4 : 3);
-        c.setAttribute('fill', back ? col : '#ffffff');
-        c.style.filter = `drop-shadow(0 0 ${back ? 6 : 4}px ${back ? col : 'rgb(157 184 255)'})`;
+        c.innerHTML = `<circle r="${back ? 8 : 6}" fill="${back ? col : '#9db8ff'}" opacity=".28"/><circle r="${back ? 3.6 : 2.6}" fill="${back ? col : '#ffffff'}"/>`;
         const m = document.createElementNS(NS, 'animateMotion');
         m.setAttribute('dur', dur.toFixed(2) + 's');
         m.setAttribute('repeatCount', 'indefinite');
@@ -123,5 +126,11 @@
         p.after(c);
       }
     });
+    // Run the pulses only while the figure is on screen.
+    if ('IntersectionObserver' in window && svg.pauseAnimations) {
+      svg.pauseAnimations();
+      const io = new IntersectionObserver(es => es.forEach(e => e.isIntersecting ? svg.unpauseAnimations() : svg.pauseAnimations()));
+      io.observe(svg);
+    }
   });
 })();

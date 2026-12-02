@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Who Said What · PhD Research Proposal</title>
-<meta name="description" content="PhD research proposal: a stronger end-to-end attractor diariser, trained together with a speech recogniser in one compact network, extended to German conversations.">
+<meta name="description" content="PhD research proposal: a stronger end-to-end attractor diariser, trained together with a speech recogniser in one compact network, extended to low-resource languages.">
 <meta property="og:title" content="Who Said What · PhD Research Proposal">
 <meta property="og:description" content="One compact network that finds the speakers and writes down what each person says.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -32,10 +32,10 @@
     </div>
   </div>
   <nav class="toc only-glance" aria-label="Sections">
-    <a href="#problem">The problem</a><a href="#why-attractor">Why attractors</a><a href="#contributions">Four contributions</a><a href="#approach">The idea</a><a href="#c1">Stronger diariser</a><a href="#plan">Plan</a><a href="#outcomes">Expected results</a><a href="#timeline">Timeline</a>
+    <a href="#problem">The problem</a><a href="#why-attractor">Why attractors</a><a href="#contributions">Four contributions</a><a href="#approach">The idea</a><a href="#c1">Stronger diariser</a><a href="#plan">Plan</a><a href="#outcomes">Expected results</a><a href="#timeline">Timeline</a><a href="#references">References</a>
   </nav>
   <nav class="toc only-detailed" aria-label="Sections">
-    <a href="#problem">1 Introduction</a><a href="#d-objectives">2 Objectives</a><a href="#d-context">3 Research context</a><a href="#d-novelty">4 Innovation</a><a href="#approach">5 Methodology</a><a href="#d-eval">Evaluation</a><a href="#d-risks">Risks</a><a href="#timeline">6 Work plan</a><a href="#d-prelim">Preliminary work</a><a href="#d-impact">Impact</a><a href="#d-refs">References</a>
+    <a href="#problem">1 Introduction</a><a href="#d-objectives">2 Objectives</a><a href="#d-context">3 Research context</a><a href="#d-novelty">4 Innovation</a><a href="#approach">5 Methodology</a><a href="#d-eval">Evaluation</a><a href="#d-risks">Risks</a><a href="#timeline">6 Work plan</a><a href="#d-prelim">Preliminary work</a><a href="#d-impact">Impact</a><a href="#references">References</a>
   </nav>
   <div class="progress" aria-hidden="true"></div>
 </header>
@@ -46,19 +46,19 @@
   <div class="wrap">
     <p class="eyebrow" data-reveal>PhD Research Proposal · Speech Technology</p>
     <h1 data-reveal style="--d:1">Who Said What: one compact network that finds the speakers and writes down their words</h1>
-    <p class="lede" data-reveal style="--d:2">In meetings, people interrupt, agree over each other and finish each other's sentences. This PhD grows out of my current research on speaker diarisation and extends it to multi-speaker speech recognition. It makes an end-to-end speaker diariser strong enough to compete with today's best systems, places it inside the speech recogniser, and trains both as one model, first in English and then in German.</p>
+    <p class="lede" data-reveal style="--d:2">In meetings, people interrupt, agree over each other and finish each other's sentences. This PhD grows out of my current research on speaker diarisation and extends it to multi-speaker speech recognition. It makes an end-to-end speaker diariser strong enough to compete with today's best systems, places it inside the speech recogniser, and trains both as one model, first in English and then in low-resource languages.</p>
     <!-- Add your supervisor, institution and funding programme here when they are confirmed, e.g.
          <span><b>Supervisor</b> Name</span> <span><b>Institution</b> Name</span> -->
     <div class="meta" data-reveal style="--d:3">
       <span><b>Candidate</b> Nikhil</span>
       <span><b>Duration</b> 48 months</span>
       <span><b>From</b> speaker diarisation</span><span><b>To</b> joint diarisation + ASR</span>
-      <span><b>Languages</b> English, German</span>
+      <span><b>Languages</b> English, then low-resource languages</span>
     </div>
     <p class="view-note only-glance" data-reveal style="--d:4"><i></i>You are reading the short version. <a href="#detailed">Switch to the Detailed Research Proposal</a></p>
     <p class="view-note only-detailed" data-reveal style="--d:4"><i style="background:var(--c2);box-shadow:0 0 0 4px var(--c2-t)"></i>You are reading the full proposal. <a href="#glance">Switch to Research at a Glance</a></p>
 
-    <figure class="lanes" data-anim aria-label="Diagram: one recording with overlapping voices is split into one lane per speaker, each with its own transcript.">
+    <figure class="lanes scope" data-anim aria-label="Diagram: one recording with overlapping voices is split into one lane per speaker, each with its own transcript.">
       <div class="lane">
         <div class="who">What the microphone hears<small>one 30-second window</small></div>
         <div class="track mix" id="mix">
@@ -83,7 +83,7 @@
         <div class="track"><span style="left:42%;width:18%;background:var(--s3);--i:2"></span></div>
         <div class="said"><b>“Wait, which budget, ours or theirs?”</b></div>
       </div>
-      <figcaption>Hatched areas are overlapping speech. Between 52% and 56% of this window all three people talk at once, which the powerset diarisers behind today's leading pipelines cannot represent. The dialogue is illustrative.</figcaption>
+      <figcaption>Hatched areas are overlapping speech. Between 52% and 56% of this window all three people talk at once, which the powerset diarisers behind today's leading pipelines cannot represent.<span class="cite">[<a href="#ref-plaquet23" title="Plaquet, A., &amp; Bredin, H. (2023). Powerset multi-class cross entropy loss for neural speaker diarization. Proc. Interspeech.">1</a>, <a href="#ref-sedicow" title="Polok, A., et al. (2026). SE-DiCoW: Self-enrolled diarization-conditioned Whisper. arXiv:2601.19194.">2</a>]</span> The dialogue is illustrative.</figcaption>
     </figure>
   </div>
 </section>
@@ -99,8 +99,8 @@
 
     <div class="text only-detailed" data-reveal>
       <p>Meetings, interviews, medical consultations and call-centre calls all involve several people talking to each other. Turning such audio into a readable record of who said what is called <b>multi-speaker automatic speech recognition</b>. It needs two abilities. <b>Speech recognition (ASR)</b> finds the words, and <b>speaker diarisation</b> finds who spoke and when.</p>
-      <p>Speech foundation models such as Whisper and WavLM, trained on hundreds of thousands of hours of audio, now reach low word error rates on clean, single-speaker speech. Diarisation has advanced too. Classic systems cut the audio into pieces, describe each piece with a speaker embedding and cluster the embeddings. End-to-end neural diarisation (EEND) instead predicts every speaker's activity directly, so overlapping speech is part of the output. Attractor models such as EEND-EDA and DiaPer go one step further and learn one vector, an <i>attractor</i>, for each speaker in the conversation.</p>
-      <p>Yet the most accurate open diarisers today, such as DiariZen, are <b>hybrid</b>: a neural network predicts local speaker activity, and then a separate speaker-embedding model and a clustering step decide who is who. And accuracy still falls when people interrupt, talk at once, or when more people join the conversation.</p>
+      <p>Speech foundation models such as Whisper and WavLM, trained on hundreds of thousands of hours of audio, now reach low word error rates on clean, single-speaker speech.<span class="cite">[<a href="#ref-radford" title="Radford, A., et al. (2023). Robust speech recognition via large-scale weak supervision (Whisper). Proc. ICML.">3</a>, <a href="#ref-chen" title="Chen, S., et al. (2022). WavLM: Large-scale self-supervised pre-training for full stack speech processing. IEEE Journal of Selected Topics in Signal Processing.">4</a>]</span> Diarisation has advanced too. Classic systems cut the audio into pieces, describe each piece with a speaker embedding and cluster the embeddings. End-to-end neural diarisation (EEND) instead predicts every speaker's activity directly, so overlapping speech is part of the output. Attractor models such as EEND-EDA and DiaPer go one step further and learn one vector, an <i>attractor</i>, for each speaker in the conversation.<span class="cite">[<a href="#ref-horiguchi" title="Horiguchi, S., Fujita, Y., Watanabe, S., Xue, Y., &amp; Nagamatsu, K. (2020). End-to-end speaker diarization for an unknown number of speakers with encoder-decoder based attractors. Proc. Interspeech.">5</a>, <a href="#ref-landini" title="Landini, F., Diez, M., Stafylakis, T., &amp; Burget, L. (2024). DiaPer: End-to-end neural diarization with Perceiver-based attractors. IEEE/ACM Transactions on Audio, Speech, and Language Processing.">6</a>]</span></p>
+      <p>Yet the most accurate open diarisers today, such as DiariZen, are <b>hybrid</b>: a neural network predicts local speaker activity, and then a separate speaker-embedding model and a clustering step decide who is who.<span class="cite">[<a href="#ref-han" title="Han, J., et al. (2025). Leveraging self-supervised learning for speaker diarization (DiariZen). Proc. ICASSP.">7</a>, <a href="#ref-raghav" title="Raghav, N. (2026). DiariZen explained: A tutorial for the open source state-of-the-art speaker diarization pipeline. arXiv:2604.21507.">8</a>]</span> And accuracy still falls when people interrupt, talk at once, or when more people join the conversation.</p>
       <h3>What is missing</h3>
       <p>My research so far has been on speaker diarisation (see Preliminary work). This PhD takes the next step and joins diarisation with recognition, because most multi-speaker systems still run diarisation and recognition as two separate modules. That causes two problems, and attempts to merge them reveal a third.</p>
     </div>
@@ -108,19 +108,19 @@
     <div class="grid" style="margin-top:8px">
       <div class="card pcard" data-reveal><span class="ix">Problem 1</span><h3>Errors are passed on</h3><p>A wrong speaker boundary splits a sentence or gives words to the wrong person, and the recogniser has no way to fix it.</p></div>
       <div class="card pcard" data-reveal style="--d:1"><span class="ix">Problem 2</span><h3>The two steps ignore each other</h3><p>Words carry clues about turns, such as a question followed by "yes" or "okay". The voice carries clues about where words begin. Separate systems cannot share these clues.</p></div>
-      <div class="card pcard" data-reveal style="--d:2"><span class="ix">Problem 3</span><h3>Merging them is not simple</h3><p>In single joint models, speaker cues and word cues compete: a speaker loss can raise word errors, and one shared encoder can do worse than two separate ones.</p></div>
+      <div class="card pcard" data-reveal style="--d:2"><span class="ix">Problem 3</span><h3>Merging them is not simple</h3><p>In single joint models, speaker cues and word cues compete: a speaker loss can raise word errors, and one shared encoder can do worse than two separate ones.<span class="cite">[<a href="#ref-shi" title="Shi et al. (2025). JEDIS-LLM: joint diarisation and recognition with a speaker cache for long audio.">9</a>, <a href="#ref-huo" title="Huo et al. (2026). TagSpeech: joint recognition and diarisation with time anchors.">10</a>]</span></p></div>
     </div>
 
     <div class="text only-detailed" style="margin-top:30px" data-reveal>
-      <p>Recent joint models (serialised output training, SpeakerLM, JEDIS-LLM, TagSpeech) try to solve both problems in one system, and they show the third. A frame-level speaker loss lowers diarisation error but raises recognition error; one shared encoder works clearly worse than two; fine-tuning the diarisation part inside the recogniser hurts word accuracy; text-only correction helps near speaker turns but hurts on long four-speaker stretches. Each team settles the conflict with its own fixed choice, on its own data and metrics, so it is still unclear which choice works best and why.</p>
-      <p>The conflict matters most in large meetings, where words alone cannot tell people apart. Speaker counting collapses as the number of speakers grows: on far-field AMI, TagSpeech counts one speaker correctly in 96.5% of cases but four speakers in only 9.1%; on close-talk AMI, JEDIS-LLM drops from 96.1% to 30.4%.</p>
-      <p>A second line of work, <b>Diarization-Conditioned Whisper (DiCoW)</b>, keeps diarisation as an input: it gives Whisper each speaker's activity over time, and Whisper writes only that speaker's words. Its successor SE-DiCoW adds an enrolment segment and reaches state-of-the-art results on AMI. But both are still cascades. The diariser has its own large encoder, the recogniser is trained on perfect (oracle) speaker labels, the diariser allows at most two simultaneous speakers, and the whole model runs once per speaker. The DiCoW authors themselves name joint training of diarisation and recognition as the open next step.</p>
+      <p>Recent joint models (serialised output training, SpeakerLM, JEDIS-LLM, TagSpeech)<span class="cite">[<a href="#ref-shi" title="Shi et al. (2025). JEDIS-LLM: joint diarisation and recognition with a speaker cache for long audio.">9</a>, <a href="#ref-huo" title="Huo et al. (2026). TagSpeech: joint recognition and diarisation with time anchors.">10</a>, <a href="#ref-kanda" title="Kanda, N., et al. (2020). Serialized output training for end-to-end overlapped speech recognition. Proc. Interspeech.">11</a>, <a href="#ref-yin" title="Yin et al. (2026). SpeakerLM: speaker-attributed recognition with a large language model and optional speaker registration.">12</a>]</span> try to solve both problems in one system, and they show the third. A frame-level speaker loss lowers diarisation error but raises recognition error; one shared encoder works clearly worse than two; fine-tuning the diarisation part inside the recogniser hurts word accuracy; text-only correction helps near speaker turns but hurts on long four-speaker stretches.<span class="cite">[<a href="#ref-wang" title="Wang, Q., et al. (2024). DiarizationLM: Speaker diarization post-processing with large language models. Proc. Interspeech.">13</a>]</span> Each team settles the conflict with its own fixed choice, on its own data and metrics, so it is still unclear which choice works best and why.</p>
+      <p>The conflict matters most in large meetings, where words alone cannot tell people apart. Speaker counting collapses as the number of speakers grows: on far-field AMI, TagSpeech counts one speaker correctly in 96.5% of cases but four speakers in only 9.1%; on close-talk AMI, JEDIS-LLM drops from 96.1% to 30.4%.<span class="cite">[<a href="#ref-shi" title="Shi et al. (2025). JEDIS-LLM: joint diarisation and recognition with a speaker cache for long audio.">9</a>, <a href="#ref-huo" title="Huo et al. (2026). TagSpeech: joint recognition and diarisation with time anchors.">10</a>]</span></p>
+      <p>A second line of work, <b>Diarization-Conditioned Whisper (DiCoW)</b>, keeps diarisation as an input: it gives Whisper each speaker's activity over time, and Whisper writes only that speaker's words. Its successor SE-DiCoW adds an enrolment segment and reaches state-of-the-art results on AMI.<span class="cite">[<a href="#ref-sedicow" title="Polok, A., et al. (2026). SE-DiCoW: Self-enrolled diarization-conditioned Whisper. arXiv:2601.19194.">2</a>, <a href="#ref-dicow" title="Polok, A., et al. (2026). DiCoW: Diarization-conditioned Whisper for target speaker automatic speech recognition. Computer Speech &amp; Language, 95, 101841.">14</a>]</span> But both are still cascades. The diariser has its own large encoder, the recogniser is trained on perfect (oracle) speaker labels, the diariser allows at most two simultaneous speakers, and the whole model runs once per speaker. The DiCoW authors themselves name joint training of diarisation and recognition as the open next step.</p>
     </div>
 
     <div class="stats" data-reveal>
-      <div class="stat bad"><div class="big"><span data-count="15.8" data-dec="1">15.8</span>% → <span data-count="26.1" data-dec="1">26.1</span>%</div><p>Word error (tcpWER) of SE-DiCoW on NOTSOFAR-1 when perfect speaker labels are replaced by a real diariser.</p></div>
-      <div class="stat bad"><div class="big"><span data-count="9.1" data-dec="1">9.1</span>%</div><p>Four-speaker segments that TagSpeech counts correctly on far-field AMI, against 96.5% for one speaker.</p></div>
-      <div class="stat c1"><div class="big"><span data-count="41.8" data-dec="1">41.8</span>% vs <span data-count="15.4" data-dec="1">15.4</span>%</div><p>Diarisation error (DER) on far-field AMI: our end-to-end DiaPer against the hybrid DiariZen. Closing this gap is contribution C1.</p></div>
+      <div class="stat bad"><div class="big"><span data-count="15.8" data-dec="1">15.8</span>% → <span data-count="26.1" data-dec="1">26.1</span>%</div><p>Word error (tcpWER) of SE-DiCoW on NOTSOFAR-1 when perfect speaker labels are replaced by a real diariser.<span class="cite">[<a href="#ref-sedicow" title="Polok, A., et al. (2026). SE-DiCoW: Self-enrolled diarization-conditioned Whisper. arXiv:2601.19194.">2</a>]</span></p></div>
+      <div class="stat bad"><div class="big"><span data-count="9.1" data-dec="1">9.1</span>%</div><p>Four-speaker segments that TagSpeech counts correctly on far-field AMI, against 96.5% for one speaker.<span class="cite">[<a href="#ref-huo" title="Huo et al. (2026). TagSpeech: joint recognition and diarisation with time anchors.">10</a>]</span></p></div>
+      <div class="stat c1"><div class="big"><span data-count="41.8" data-dec="1">41.8</span>% vs <span data-count="15.4" data-dec="1">15.4</span>%</div><p>Diarisation error (DER) on far-field AMI: our end-to-end DiaPer against the hybrid DiariZen. Closing this gap is contribution C1.<span class="cite">[<a href="#ref-han" title="Han, J., et al. (2025). Leveraging self-supervised learning for speaker diarization (DiariZen). Proc. ICASSP.">7</a>]</span></p></div>
     </div>
   </div>
 </section>
@@ -131,13 +131,14 @@
     <div class="head" data-reveal>
       <p class="eyebrow">The key design choice</p>
       <h2>Why not simply use the best diariser, DiariZen?</h2>
-      <p>Because the best diarisers today are hybrid pipelines, and a pipeline cannot learn together with a recogniser. To train one unified model, the diariser must be differentiable from end to end and must give a strong representation of each speaker. Attractor models are the only family that does both, and DiaPer is open source.</p>
+      <p>Because the best diarisers today are hybrid pipelines, and a pipeline cannot learn together with a recogniser. To train one unified model, the diariser must be differentiable from end to end and must give a strong representation of each speaker. Attractor models are the only family that does both, and DiaPer is open source.<span class="cite">[<a href="#ref-landini" title="Landini, F., Diez, M., Stafylakis, T., &amp; Burget, L. (2024). DiaPer: End-to-end neural diarization with Perceiver-based attractors. IEEE/ACM Transactions on Audio, Speech, and Language Processing.">6</a>]</span></p>
     </div>
 
-    <figure class="plate dia-wrap" data-anim>
+    <figure class="plate dia-wrap scope" data-anim>
       <div class="scroll">
       <svg class="dia" viewBox="0 0 980 352" role="img" aria-label="Two diariser designs. Top: a hybrid pipeline, WavLM and Conformer predict local activity, then a separate ResNet34 or ECAPA embedding model and VBx clustering decide who is who; gradients cannot pass the embedding and clustering steps, so it cannot be trained with a recogniser. Bottom: the improved attractor diariser, WavLM features, a state-space encoder and Perceiver attractors give each speaker's activity; gradients flow end to end, so it can be trained with a recogniser.">
         <defs>
+          <symbol id="wv" viewBox="0 0 64 24"><g stroke-width="3" stroke-linecap="round"><path d="M4 9v6M10 5v14M16 8v8" stroke="var(--s1)"/><path d="M22 3v18M28 7v10M34 2v20" stroke="var(--s2)"/><path d="M40 6v12M46 9v6M52 4v16M58 10v4" stroke="var(--s3)"/></g></symbol>
           <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--faint)"/></marker>
           <marker id="ah-c1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--c1)"/></marker>
           <marker id="ah-bad" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--bad)"/></marker>
@@ -145,7 +146,7 @@
         </defs>
         <!-- Row A: hybrid -->
         <text class="zone" x="10" y="22" style="fill:var(--bad)">HYBRID PIPELINE · e.g. DiariZen, pyannote</text>
-        <g class="pop" style="--i:0"><rect class="box" x="10" y="40" width="96" height="74" rx="12"/><text class="t" x="58" y="73" text-anchor="middle">Meeting</text><text class="t" x="58" y="91" text-anchor="middle">audio</text></g>
+        <g class="pop" style="--i:0"><rect class="box" x="10" y="40" width="96" height="74" rx="12"/><use href="#wv" x="26" y="52" width="64" height="24"/><text class="t" x="58" y="100" text-anchor="middle">Meeting audio</text></g>
         <g class="pop" style="--i:1"><rect class="box" x="134" y="40" width="176" height="74" rx="12"/><text class="t" x="222" y="68" text-anchor="middle">WavLM + Conformer</text><text class="s" x="222" y="87" text-anchor="middle">local powerset activity</text><text class="s" x="222" y="103" text-anchor="middle">≤ 2 speakers at the same time</text></g>
         <g class="pop" style="--i:2"><rect x="338" y="40" width="176" height="74" rx="12" fill="url(#hatch)" stroke="var(--bad)" stroke-width="1.5" stroke-dasharray="5 4"/><text class="t" x="426" y="68" text-anchor="middle">ResNet34 / ECAPA</text><text class="s" x="426" y="87" text-anchor="middle">separate speaker-</text><text class="s" x="426" y="103" text-anchor="middle">embedding model</text></g>
         <g class="pop" style="--i:3"><rect x="542" y="40" width="150" height="74" rx="12" fill="url(#hatch)" stroke="var(--bad)" stroke-width="1.5" stroke-dasharray="5 4"/><text class="t" x="617" y="68" text-anchor="middle">VBx clustering</text><text class="s" x="617" y="87" text-anchor="middle">groups embeddings</text><text class="s" x="617" y="103" text-anchor="middle">into speakers</text></g>
@@ -163,7 +164,7 @@
 
         <!-- Row B: attractor -->
         <text class="zone" x="10" y="214" style="fill:var(--c1)">END-TO-END ATTRACTOR DIARISER · improved DiaPer (C1)</text>
-        <g class="pop" style="--i:5"><rect class="box" x="10" y="232" width="96" height="74" rx="12"/><text class="t" x="58" y="265" text-anchor="middle">Meeting</text><text class="t" x="58" y="283" text-anchor="middle">audio</text></g>
+        <g class="pop" style="--i:5"><rect class="box" x="10" y="232" width="96" height="74" rx="12"/><use href="#wv" x="26" y="244" width="64" height="24"/><text class="t" x="58" y="292" text-anchor="middle">Meeting audio</text></g>
         <g class="pop" style="--i:6"><rect class="box" x="134" y="232" width="176" height="74" rx="12" style="stroke:var(--c1)"/><text class="t" x="222" y="260" text-anchor="middle">WavLM features</text><text class="s" x="222" y="279" text-anchor="middle">learned weighted sum</text><text class="s" x="222" y="295" text-anchor="middle">of layers</text></g>
         <g class="pop" style="--i:7"><rect class="box" x="338" y="232" width="176" height="74" rx="12" style="stroke:var(--c1)"/><text class="t" x="426" y="260" text-anchor="middle">State-space encoder</text><text class="s" x="426" y="279" text-anchor="middle">BiMamba · ConBiMamba</text><text class="s" x="426" y="295" text-anchor="middle">· Mamba-2</text></g>
         <g class="pop" style="--i:8"><rect class="box" x="542" y="232" width="150" height="74" rx="12" style="stroke:var(--c1)"/><text class="t" x="617" y="260" text-anchor="middle">Perceiver</text><text class="t" x="617" y="277" text-anchor="middle">attractors</text>
@@ -203,7 +204,7 @@
         <svg class="ico" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="20" cy="20" r="5" fill="currentColor" fill-opacity=".18"/><circle cx="8" cy="10" r="3"/><circle cx="33" cy="12" r="3"/><circle cx="10" cy="32" r="3"/><circle cx="31" cy="31" r="3"/><path d="M11 12l5 5M30 14l-6 4M12 30l5-6M29 29l-5-5" stroke-linecap="round"/></svg>
         <span class="badge">C1</span>
         <h3>A stronger attractor diariser</h3>
-        <p>Bring DiaPer close to hybrid state of the art by giving it WavLM features and replacing its self-attention encoder with state-space models such as bidirectional Mamba, ConBiMamba and Mamba-2.</p>
+        <p>Bring DiaPer close to hybrid state of the art by giving it WavLM features and replacing its self-attention encoder with state-space models such as bidirectional Mamba, ConBiMamba and Mamba-2.<span class="cite">[<a href="#ref-plaquet24" title="Plaquet, A., Tawara, N., Delcroix, M., Horiguchi, S., Ando, A., &amp; Araki, S. (2024). Mamba-based segmentation model for speaker diarization. arXiv:2410.06459.">15</a>, <a href="#ref-liao" title="Liao, Z., et al. (2026). Dual-strategy-enhanced ConBiMamba for neural speaker diarization. arXiv:2601.19472.">16</a>, <a href="#ref-dao" title="Dao, T., &amp; Gu, A. (2024). Transformers are SSMs: Generalized models and efficient algorithms through structured state space duality (Mamba-2). Proc. ICML.">17</a>]</span></p>
       </article>
       <article class="cc k2" id="c2-card" data-reveal style="--d:1">
         <svg class="ico" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="5" y="8" width="13" height="24" rx="4"/><rect x="22" y="8" width="13" height="24" rx="4" fill="currentColor" fill-opacity=".18"/><path d="M18 16h4M22 24h-4" stroke-linecap="round"/><path d="M20 4c6 0 10 2 12 4M20 36c-6 0-10-2-12-4" stroke-linecap="round" stroke-dasharray="2 3"/></svg>
@@ -218,10 +219,10 @@
         <p>One shared encoder instead of two, with only the upper layers run per speaker, makes the system clearly smaller than today's cascades, so it can run on local hardware. Parameters and compute are reported next to accuracy.</p>
       </article>
       <article class="cc k4" id="c4-card" data-reveal style="--d:3">
-        <svg class="ico" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9a4 4 0 0 1 4-4h20a4 4 0 0 1 4 4v14a4 4 0 0 1-4 4H17l-7 6v-6a4 4 0 0 1-4-4z" fill="currentColor" fill-opacity=".14" stroke-linejoin="round"/><text x="20" y="20.5" text-anchor="middle" font-family="Inter,sans-serif" font-size="10" font-weight="700" fill="currentColor" stroke="none">DE</text></svg>
+        <svg class="ico" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="20" cy="20" r="14" fill="currentColor" fill-opacity=".14"/><path d="M6 20h28M20 6c4 4 6 9 6 14s-2 10-6 14c-4-4-6-9-6-14s2-10 6-14z" stroke-linejoin="round"/></svg>
         <span class="badge">C4</span>
-        <h3>Extended to German conversations</h3>
-        <p>Carry the recipe to German meetings, a lower-resource setting where transcribed multi-speaker conversation with speaker labels is scarce, and measure how much real data a new language needs.</p>
+        <h3>Extended to low-resource languages</h3>
+        <p>Carry the recipe to languages where transcribed multi-speaker conversation with speaker labels is scarce, using simulated meetings and little real data, and measure how much real data a new language needs.</p>
       </article>
     </div>
   </div>
@@ -246,7 +247,7 @@
       <div class="obj" style="--k:var(--c2);--d:1" data-reveal><h3>O2 · Build and jointly train the unified model</h3><p>The improved DiaPer reads the shared lower layers; its soft STNO masks condition the upper layers; a CTC and attention decoder writes each speaker's words. Move from oracle to predicted masks and let the word loss reach the diariser.</p><div class="tgt"><b>Target:</b> a jointly trained model on English data with its own predicted masks.</div></div>
       <div class="obj" style="--k:var(--c2)" data-reveal><h3>O3 · Compare with cascades</h3><p>Compare with the DiCoW family using DiariZen, and with DiCoW conditioned on our improved DiaPer as a separate diariser.</p><div class="tgt"><b>Target:</b> lower tcpWER with real diarisation than the cascade with the same diariser, and half its oracle-to-real gap.</div></div>
       <div class="obj" style="--k:var(--c3)" data-reveal><h3>O4 · Measure size against accuracy</h3><p>Report parameters, GPU hours and real-time factor for every design, and study where to split the encoder. The final size depends on the DiaPer changes in O1, so it is measured, not assumed.</p><div class="tgt"><b>Target:</b> accuracy close to DiCoW with DiariZen on AMI and NOTSOFAR-1 with a clearly smaller model.</div></div>
-      <div class="obj" style="--k:var(--c4)" data-reveal><h3>O5 · Extend to German meetings</h3><p>Repeat the recipe with a multilingual encoder, simulated German meetings built from single-speaker corpora, and real German conversation for fine-tuning and testing.</p><div class="tgt"><b>Target:</b> lower tcpWER than a German cascade built from the same data, and a curve of how much real German data is needed.</div></div>
+      <div class="obj" style="--k:var(--c4)" data-reveal><h3>O5 · Extend to low-resource languages</h3><p>Repeat the recipe with a multilingual encoder, simulated meetings built from single-speaker corpora in the target language, and the small amount of real conversation available for fine-tuning and testing.</p><div class="tgt"><b>Target:</b> lower tcpWER than a cascade built from the same data, and a curve of how much real conversational data the language needs.</div></div>
       <div class="obj" style="--k:var(--faint)" data-reveal><h3>O6 · Share the recipe</h3><p>Publish code, the test protocol and checkpoints where licences allow, with the parameter count and GPU hours of every design.</p><div class="tgt"><b>Target:</b> a recipe that others can reproduce on a small number of GPUs.</div></div>
     </div>
   </div>
@@ -258,27 +259,27 @@
     <div class="head" data-reveal>
       <p class="eyebrow">3 · Relevance to international research</p>
       <h2>Where this project sits</h2>
-      <p>Multi-speaker ASR is an active international topic, driven by shared tasks such as CHiME-6, CHiME-8 DASR, NOTSOFAR-1 and M2MeT 2.0. The project draws on three lines of research.</p>
+      <p>Multi-speaker ASR is an active international topic, driven by shared tasks such as CHiME-6, CHiME-8 DASR, NOTSOFAR-1 and M2MeT 2.0.<span class="cite">[<a href="#ref-watanabe" title="Watanabe, S., et al. (2020). CHiME-6 challenge: Tackling multispeaker speech recognition for unsegmented recordings. Proc. CHiME Workshop.">18</a>, <a href="#ref-cornell" title="Cornell, S., et al. (2024). The CHiME-8 DASR challenge for generalizable and array agnostic distant automatic speech recognition and diarization. Proc. CHiME Workshop.">19</a>, <a href="#ref-vinnikov" title="Vinnikov, A., et al. (2024). NOTSOFAR-1 challenge: New datasets, baseline, and tasks for distant meeting transcription. Proc. Interspeech.">20</a>]</span> The project draws on three lines of research.</p>
     </div>
     <div class="text" data-reveal>
       <h3>Speech foundation models</h3>
-      <p>Whisper learns from weakly labelled audio and WavLM from unlabelled audio. Benchmarks such as SUPERB show that speaker and word information sit at different depths of such encoders. A single-speaker recogniser still breaks down on overlap: Canary goes from 2.19% word error on one-speaker LibriSpeechMix audio to 21.37% on two-speaker mixtures. A good encoder alone is not enough either; one joint system built only on WavLM-Large produced unusable output for more than 21% of its test samples.</p>
-      <p>WavLM Base+ is also the encoder of choice in recent diarisers: DiariZen and ConBiMamba both build on it, and DiariZen improves from 17.0% to 15.4% DER on AMI when WavLM is fine-tuned. Because the same small encoder already serves diarisation well, it is the shared encoder of this project, both for the diariser (C1) and as the recogniser's backbone.</p>
+      <p>Whisper learns from weakly labelled audio and WavLM from unlabelled audio.<span class="cite">[<a href="#ref-radford" title="Radford, A., et al. (2023). Robust speech recognition via large-scale weak supervision (Whisper). Proc. ICML.">3</a>, <a href="#ref-chen" title="Chen, S., et al. (2022). WavLM: Large-scale self-supervised pre-training for full stack speech processing. IEEE Journal of Selected Topics in Signal Processing.">4</a>]</span> Benchmarks such as SUPERB<span class="cite">[<a href="#ref-yang" title="Yang, S., et al. (2021). SUPERB: Speech processing Universal PERformance Benchmark. Proc. Interspeech.">21</a>]</span> show that speaker and word information sit at different depths of such encoders. A single-speaker recogniser still breaks down on overlap: Canary goes from 2.19% word error on one-speaker LibriSpeechMix audio to 21.37% on two-speaker mixtures.<span class="cite">[<a href="#ref-park" title="Park, T., et al. (2025). Sortformer: Seamless integration of speaker diarization and ASR by bridging timestamps and tokens.">22</a>]</span> A good encoder alone is not enough either; one joint system built only on WavLM-Large produced unusable output for more than 21% of its test samples.<span class="cite">[<a href="#ref-huo" title="Huo et al. (2026). TagSpeech: joint recognition and diarisation with time anchors.">10</a>]</span></p>
+      <p>WavLM Base+ is also the encoder of choice in recent diarisers: DiariZen and ConBiMamba both build on it, and DiariZen improves from 17.0% to 15.4% DER on AMI when WavLM is fine-tuned.<span class="cite">[<a href="#ref-han" title="Han, J., et al. (2025). Leveraging self-supervised learning for speaker diarization (DiariZen). Proc. ICASSP.">7</a>, <a href="#ref-liao" title="Liao, Z., et al. (2026). Dual-strategy-enhanced ConBiMamba for neural speaker diarization. arXiv:2601.19472.">16</a>]</span> Because the same small encoder already serves diarisation well, it is the shared encoder of this project, both for the diariser (C1) and as the recogniser's backbone.</p>
 
       <h3>Speaker diarisation: from clustering to end to end</h3>
-      <p>Classic systems find speech, embed short pieces and cluster them, so each piece belongs to one speaker and overlap is handled poorly. End-to-end neural diarisation (EEND) predicts all active speakers per frame. Two EEND families are in wide use today:</p>
+      <p>Classic systems find speech, embed short pieces and cluster them, so each piece belongs to one speaker and overlap is handled poorly.<span class="cite">[<a href="#ref-anguera" title="Anguera, X., Bozonnet, S., Evans, N., Fredouille, C., Friedland, G., &amp; Vinyals, O. (2012). Speaker diarization: A review of recent research. IEEE Transactions on Audio, Speech, and Language Processing, 20(2).">23</a>]</span> End-to-end neural diarisation (EEND) predicts all active speakers per frame. Two EEND families are in wide use today:</p>
     </div>
     <div class="grid" style="margin:18px 0 8px">
-      <div class="card" data-reveal><span class="tag" style="background:var(--bad-t);color:var(--bad)">Local powerset + clustering</span><h3 style="margin-top:12px">pyannote, DiariZen, ConBiMamba</h3><p>Each short window gets one class from a fixed set of speaker combinations: at most three local speakers in pyannote, four in DiariZen, and at most two at the same time. A separate ResNet34 embedding model and VBx clustering then link speakers across windows.</p><p class="small">Strong DER, but not differentiable end to end and limited to two simultaneous speakers.</p></div>
-      <div class="card" data-reveal style="--d:1"><span class="tag" style="background:var(--c1-t);color:var(--c1)">Attractors</span><h3 style="margin-top:12px">EEND-EDA, DiaPer</h3><p>One vector per speaker. EEND-EDA builds attractors with an LSTM; DiaPer builds them with a Perceiver and predicts all speakers in one parallel pass. Each speaker's activity is predicted separately, so any of them can overlap, and speakers are counted directly.</p><p class="small">Fully differentiable, the natural diariser for one jointly trained network; weaker on far-field meetings today.</p></div>
+      <div class="card" data-reveal><span class="tag" style="background:var(--bad-t);color:var(--bad)">Local powerset + clustering</span><h3 style="margin-top:12px">pyannote, DiariZen, ConBiMamba</h3><p>Each short window gets one class from a fixed set of speaker combinations: at most three local speakers in pyannote, four in DiariZen, and at most two at the same time. A separate ResNet34 embedding model and VBx clustering then link speakers across windows.<span class="cite">[<a href="#ref-plaquet23" title="Plaquet, A., &amp; Bredin, H. (2023). Powerset multi-class cross entropy loss for neural speaker diarization. Proc. Interspeech.">1</a>, <a href="#ref-han" title="Han, J., et al. (2025). Leveraging self-supervised learning for speaker diarization (DiariZen). Proc. ICASSP.">7</a>, <a href="#ref-raghav" title="Raghav, N. (2026). DiariZen explained: A tutorial for the open source state-of-the-art speaker diarization pipeline. arXiv:2604.21507.">8</a>, <a href="#ref-bredin" title="Bredin, H. (2023). pyannote.audio 2.1 speaker diarization pipeline: principle, benchmark, and recipe. Proc. Interspeech.">24</a>]</span></p><p class="small">Strong DER, but not differentiable end to end and limited to two simultaneous speakers.</p></div>
+      <div class="card" data-reveal style="--d:1"><span class="tag" style="background:var(--c1-t);color:var(--c1)">Attractors</span><h3 style="margin-top:12px">EEND-EDA, DiaPer</h3><p>One vector per speaker. EEND-EDA builds attractors with an LSTM; DiaPer builds them with a Perceiver and predicts all speakers in one parallel pass. Each speaker's activity is predicted separately, so any of them can overlap, and speakers are counted directly.<span class="cite">[<a href="#ref-horiguchi" title="Horiguchi, S., Fujita, Y., Watanabe, S., Xue, Y., &amp; Nagamatsu, K. (2020). End-to-end speaker diarization for an unknown number of speakers with encoder-decoder based attractors. Proc. Interspeech.">5</a>, <a href="#ref-landini" title="Landini, F., Diez, M., Stafylakis, T., &amp; Burget, L. (2024). DiaPer: End-to-end neural diarization with Perceiver-based attractors. IEEE/ACM Transactions on Audio, Speech, and Language Processing.">6</a>]</span></p><p class="small">Fully differentiable, the natural diariser for one jointly trained network; weaker on far-field meetings today.</p></div>
     </div>
     <div class="text" data-reveal>
-      <p>Sortformer is also end to end, but supports at most four speakers and outputs them in order of arrival, without a speaker vector.</p>
-      <p><b>State-space models</b> are a strong alternative to self-attention for long speech, because their cost grows linearly with length. Replacing pyannote's BiLSTM with bidirectional Mamba gives state-of-the-art results on several datasets and allows 30-second instead of 10-second windows. ConBiMamba replaces the self-attention inside a Conformer with bidirectional Mamba and adds a speaker-change loss, reaching 16.7% DER on AMI. Mamba-2 is a faster successor of Mamba. All of these were tested inside hybrid pipelines; none, as far as we found, inside an attractor diariser. That is the opening for C1.</p>
+      <p>Sortformer is also end to end, but supports at most four speakers and outputs them in order of arrival, without a speaker vector.<span class="cite">[<a href="#ref-park" title="Park, T., et al. (2025). Sortformer: Seamless integration of speaker diarization and ASR by bridging timestamps and tokens.">22</a>, <a href="#ref-lanzendorfer" title="Lanzendörfer, L. A., Grötschla, F., Blaser, C., &amp; Wattenhofer, R. (2025). Benchmarking diarization models. arXiv:2509.26177.">25</a>]</span></p>
+      <p><b>State-space models</b> are a strong alternative to self-attention for long speech, because their cost grows linearly with length. Replacing pyannote's BiLSTM with bidirectional Mamba gives state-of-the-art results on several datasets and allows 30-second instead of 10-second windows.<span class="cite">[<a href="#ref-plaquet24" title="Plaquet, A., Tawara, N., Delcroix, M., Horiguchi, S., Ando, A., &amp; Araki, S. (2024). Mamba-based segmentation model for speaker diarization. arXiv:2410.06459.">15</a>]</span> ConBiMamba replaces the self-attention inside a Conformer with bidirectional Mamba and adds a speaker-change loss, reaching 16.7% DER on AMI.<span class="cite">[<a href="#ref-liao" title="Liao, Z., et al. (2026). Dual-strategy-enhanced ConBiMamba for neural speaker diarization. arXiv:2601.19472.">16</a>]</span> Mamba-2 is a faster successor of Mamba.<span class="cite">[<a href="#ref-dao" title="Dao, T., &amp; Gu, A. (2024). Transformers are SSMs: Generalized models and efficient algorithms through structured state space duality (Mamba-2). Proc. ICML.">17</a>]</span> All of these were tested inside hybrid pipelines; none, as far as we found, inside an attractor diariser. That is the opening for C1.</p>
 
       <h3>Joint recognition and diarisation</h3>
-      <p>Serialised output training writes overlapping speakers as one sequence with change markers; Sortformer tags each word with a speaker; SpeakerLM, JEDIS-LLM and TagSpeech build on large language models; DiarizationLM corrects speaker labels afterwards from text alone. Other work conditions a decoder on EEND-EDA attractors for simulated mixtures, or shares one encoder across diarisation, separation and recognition.</p>
-      <p><b>Target-speaker ASR</b> offers a middle way. DiCoW gives Whisper each speaker's activity; every frame is marked as silence, target, other or overlap, and small per-layer transforms use these marks to steer the encoder. Follow-up work shares one decoder across speakers, adds enrolment for heavy overlap, and places a DiCoW encoder in front of a large language model. These systems reach state-of-the-art results with little real training data, but the diariser stays outside, with its own encoder, and the recogniser trains on oracle labels.</p>
+      <p>Serialised output training writes overlapping speakers as one sequence with change markers<span class="cite">[<a href="#ref-kanda" title="Kanda, N., et al. (2020). Serialized output training for end-to-end overlapped speech recognition. Proc. Interspeech.">11</a>]</span>; Sortformer tags each word with a speaker; SpeakerLM, JEDIS-LLM and TagSpeech build on large language models; DiarizationLM corrects speaker labels afterwards from text alone.<span class="cite">[<a href="#ref-wang" title="Wang, Q., et al. (2024). DiarizationLM: Speaker diarization post-processing with large language models. Proc. Interspeech.">13</a>]</span> Other work conditions a decoder on EEND-EDA attractors for simulated mixtures, or shares one encoder across diarisation, separation and recognition.<span class="cite">[<a href="#ref-hirano" title="Hirano, Y., &amp; Sakti, S. (2025). SC-SOT: Conditioning the decoder on diarized speaker information for end-to-end overlapped speech recognition. Proc. Interspeech.">26</a>, <a href="#ref-shakeel" title="Shakeel, M., Sudo, Y., Peng, Y., Lin, C.-J., &amp; Watanabe, S. (2025). Unifying diarization, separation, and ASR with multi-speaker encoder. arXiv:2508.20474.">27</a>]</span></p>
+      <p><b>Target-speaker ASR</b> offers a middle way. DiCoW gives Whisper each speaker's activity; every frame is marked as silence, target, other or overlap, and small per-layer transforms use these marks to steer the encoder. Follow-up work shares one decoder across speakers, adds enrolment for heavy overlap, and places a DiCoW encoder in front of a large language model.<span class="cite">[<a href="#ref-sedicow" title="Polok, A., et al. (2026). SE-DiCoW: Self-enrolled diarization-conditioned Whisper. arXiv:2601.19194.">2</a>, <a href="#ref-kocour" title="Kocour, M., et al. (2025). Adapting diarization-conditioned Whisper for end-to-end multi-talker speech recognition. arXiv:2510.03723.">28</a>, <a href="#ref-dixtral" title="Polok, A., Cornell, S., Udupa, S., Černocký, J., Watanabe, S., &amp; Burget, L. (2026). Grounding spoken LLMs in multi-speaker audio via diarization conditioning. arXiv:2606.18134.">29</a>]</span> These systems reach state-of-the-art results with little real training data, but the diariser stays outside, with its own encoder, and the recogniser trains on oracle labels.</p>
     </div>
   </div>
 </section>
@@ -293,9 +294,9 @@
     </div>
     <div class="objs">
       <div class="obj" style="--k:var(--c1)" data-reveal><h3>C1 · A stronger end-to-end attractor diariser</h3><p>Hybrid diarisers end in non-differentiable embedding and clustering steps. Our DiaPer reaches 41.8% DER on far-field AMI against 15.4% for DiariZen. We close this gap with WavLM features and state-space frame encoders, which have improved hybrid pipelines but have not been used in an attractor diariser. The attractors still allow three or more overlapping speakers and count up to ten.</p></div>
-      <div class="obj" style="--k:var(--c2)" data-reveal><h3>C2 · Joint training in one network</h3><p>DiCoW and SE-DiCoW use a separate diariser and train on oracle labels; with real labels SE-DiCoW rises from 15.8% to 26.1% tcpWER on NOTSOFAR-1. Here the lower layers are shared, the diariser's soft masks condition the upper layers, the recogniser trains on these predicted masks, and the word loss also trains the diariser. We test whether this helps or hurts diarisation.</p></div>
+      <div class="obj" style="--k:var(--c2)" data-reveal><h3>C2 · Joint training in one network</h3><p>DiCoW and SE-DiCoW use a separate diariser and train on oracle labels; with real labels SE-DiCoW rises from 15.8% to 26.1% tcpWER on NOTSOFAR-1.<span class="cite">[<a href="#ref-sedicow" title="Polok, A., et al. (2026). SE-DiCoW: Self-enrolled diarization-conditioned Whisper. arXiv:2601.19194.">2</a>]</span> Here the lower layers are shared, the diariser's soft masks condition the upper layers, the recogniser trains on these predicted masks, and the word loss also trains the diariser. We test whether this helps or hurts diarisation.</p></div>
       <div class="obj" style="--k:var(--c3)" data-reveal><h3>C3 · A compact model, compared fairly</h3><p>One encoder instead of two, and only the upper layers and a small decoder run per speaker. The exact parameter count depends on the final DiaPer design and is reported once known. Every design is tested on the same data, splits and compute budget, with parameters, GPU hours and real-time factor next to accuracy. No large language model is needed.</p></div>
-      <div class="obj" style="--k:var(--c4)" data-reveal><h3>C4 · German conversational meetings</h3><p>Multi-speaker ASR with speaker labels is studied almost only on English and Mandarin. German has large single-speaker corpora but little transcribed multi-speaker conversation. We move the full recipe to German with a multilingual encoder and simulated meetings, and measure how much real conversation is needed.</p></div>
+      <div class="obj" style="--k:var(--c4)" data-reveal><h3>C4 · Low-resource languages</h3><p>Multi-speaker ASR with speaker labels is studied almost only on English and Mandarin. Many languages have single-speaker corpora but little transcribed multi-speaker conversation. We move the full recipe to such a language with a multilingual encoder and simulated meetings, and measure how much real conversation is needed.</p></div>
     </div>
     <h3 data-reveal>Novelty at a glance</h3>
     <div data-reveal>
@@ -309,7 +310,7 @@
         <tr><td>Trained together with ASR</td><td data-h="DiCoW">no</td><td data-h="SE-DiCoW">no</td><td data-h="This project" class="ours">yes, the word loss trains the diariser (C2)</td></tr>
         <tr><td>Run once per speaker</td><td data-h="DiCoW">whole encoder and decoder</td><td data-h="SE-DiCoW">whole encoder and decoder, plus enrolment</td><td data-h="This project" class="ours">upper encoder layers and a small decoder</td></tr>
         <tr><td>Encoders</td><td data-h="DiCoW">two (diariser + Whisper)</td><td data-h="SE-DiCoW">two (diariser + Whisper)</td><td data-h="This project" class="ours">one shared; size measured after C1 (C3)</td></tr>
-        <tr><td>Languages tested</td><td data-h="DiCoW">English, others zero-shot</td><td data-h="SE-DiCoW">English</td><td data-h="This project" class="ours">English and German (C4)</td></tr>
+        <tr><td>Languages tested</td><td data-h="DiCoW">English, others zero-shot</td><td data-h="SE-DiCoW">English</td><td data-h="This project" class="ours">English and a low-resource language (C4)</td></tr>
       </tbody>
     </table>
     </div>
@@ -321,10 +322,10 @@
     <div class="head" data-reveal>
       <p class="eyebrow"><span class="only-detailed">5 · Research methodology · </span>The idea</p>
       <h2>From a chain of two models to one network that learns as a whole</h2>
-      <p>The starting point is DiCoW, today's strongest diarisation-conditioned recogniser. It keeps the diariser outside. This project moves an improved attractor diariser inside the recogniser so that both share one encoder and one training signal.</p>
+      <p>The starting point is DiCoW, today's strongest diarisation-conditioned recogniser.<span class="cite">[<a href="#ref-sedicow" title="Polok, A., et al. (2026). SE-DiCoW: Self-enrolled diarization-conditioned Whisper. arXiv:2601.19194.">2</a>, <a href="#ref-dicow" title="Polok, A., et al. (2026). DiCoW: Diarization-conditioned Whisper for target speaker automatic speech recognition. Computer Speech &amp; Language, 95, 101841.">14</a>]</span> It keeps the diariser outside. This project moves an improved attractor diariser inside the recogniser so that both share one encoder and one training signal.</p>
     </div>
 
-    <figure class="plate dia-wrap" data-anim>
+    <figure class="plate dia-wrap scope" data-anim>
       <div class="scroll">
       <svg class="dia" viewBox="0 0 980 600" role="img" aria-label="Top: today's DiCoW-style cascade. A separate diariser with its own encoder produces hard labels; a full Whisper model runs once per speaker, trained on perfect labels; the word loss never reaches the diariser. Bottom: the proposed unified model. Shared WavLM lower layers run once; the improved DiaPer reads them and produces soft silence, target, other and overlap masks for each speaker; these masks steer the upper WavLM layers, which run once per speaker; a CTC and attention decoder writes each speaker's words; the word loss flows back through the masks into the diariser.">
         <defs>
@@ -335,7 +336,7 @@
         <!-- Panel A -->
         <rect class="panel" x="0" y="0" width="980" height="222" rx="16"/>
         <text class="zone" x="20" y="28" style="fill:var(--bad)">TODAY · DiCoW-STYLE CASCADE</text>
-        <g class="pop" style="--i:0"><rect class="box" x="20" y="88" width="90" height="64" rx="12"/><text class="t" x="65" y="117" text-anchor="middle">Meeting</text><text class="t" x="65" y="135" text-anchor="middle">audio</text></g>
+        <g class="pop" style="--i:0"><rect class="box" x="20" y="88" width="90" height="64" rx="12"/><use href="#wv" x="37" y="98" width="56" height="21"/><text class="t" x="65" y="140" text-anchor="middle">Audio</text></g>
         <g class="pop" style="--i:1"><rect class="box" x="150" y="62" width="200" height="116" rx="12"/><text class="t" x="250" y="96" text-anchor="middle">Separate diariser</text><text class="s" x="250" y="116" text-anchor="middle">DiariZen: own WavLM encoder,</text><text class="s" x="250" y="132" text-anchor="middle">embeddings and clustering</text>
           <rect x="196" y="146" width="108" height="22" rx="11" fill="var(--bad-t)"/><text class="s" x="250" y="161" text-anchor="middle" style="fill:var(--bad);font-weight:600">encoder no. 1</text></g>
         <g class="pop" style="--i:2">
@@ -353,9 +354,9 @@
         <!-- Panel B -->
         <rect x="0" y="244" width="980" height="356" rx="16" fill="none" stroke="var(--c2)" stroke-opacity=".35" stroke-width="1.5"/>
         <text class="zone" x="20" y="274" style="fill:var(--c2)">PROPOSED · ONE NETWORK, TRAINED TOGETHER</text>
-        <g class="pop" style="--i:4"><rect class="box" x="20" y="384" width="90" height="64" rx="12"/><text class="t" x="65" y="413" text-anchor="middle">Meeting</text><text class="t" x="65" y="431" text-anchor="middle">audio</text></g>
+        <g class="pop" style="--i:4"><rect class="box" x="20" y="384" width="90" height="64" rx="12"/><use href="#wv" x="37" y="394" width="56" height="21"/><text class="t" x="65" y="436" text-anchor="middle">Audio</text></g>
         <g class="pop" style="--i:5"><rect x="140" y="350" width="170" height="132" rx="12" fill="url(#enc)" stroke="var(--line)" stroke-width="1.5"/>
-          <text class="t" x="225" y="386" text-anchor="middle">WavLM</text><text class="t" x="225" y="404" text-anchor="middle">lower layers</text><text class="s" x="225" y="426" text-anchor="middle">shared, run once</text><text class="s" x="225" y="442" text-anchor="middle">per window</text>
+          <g class="slabs"><rect x="284" y="364" width="18" height="5" rx="2"/><rect x="284" y="373" width="18" height="5" rx="2"/><rect x="284" y="382" width="18" height="5" rx="2"/><rect x="284" y="391" width="18" height="5" rx="2"/></g><text class="t" x="225" y="386" text-anchor="middle">WavLM</text><text class="t" x="225" y="404" text-anchor="middle">lower layers</text><text class="s" x="225" y="426" text-anchor="middle">shared, run once</text><text class="s" x="225" y="442" text-anchor="middle">per window</text>
           <circle cx="142" cy="352" r="12" fill="var(--ink)"/><text x="142" y="357" text-anchor="middle" style="fill:var(--bg);font-weight:700;font-size:12px">1</text></g>
         <g class="pop" style="--i:6"><rect class="box" x="350" y="296" width="190" height="90" rx="12" style="stroke:var(--c1);stroke-width:2"/>
           <text class="t" x="445" y="326" text-anchor="middle">Improved DiaPer (C1)</text><text class="s" x="445" y="345" text-anchor="middle">state-space encoder +</text><text class="s" x="445" y="361" text-anchor="middle">Perceiver attractors, up to 10</text>
@@ -367,7 +368,7 @@
         <g class="pop" style="--i:8">
           <rect class="box" x="566" y="434" width="220" height="96" rx="12" opacity=".5"/><rect class="box" x="558" y="428" width="220" height="96" rx="12" opacity=".75"/>
           <rect x="550" y="422" width="220" height="96" rx="12" fill="url(#enc)" stroke="var(--line)" stroke-width="1.5"/>
-          <text class="t" x="660" y="452" text-anchor="middle">FDDT + WavLM</text><text class="t" x="660" y="470" text-anchor="middle">upper layers</text><text class="s" x="660" y="490" text-anchor="middle">run once per speaker</text>
+          <g class="slabs"><rect x="732" y="434" width="28" height="5" rx="2"/><rect x="732" y="443" width="28" height="5" rx="2"/><rect x="732" y="452" width="28" height="5" rx="2"/></g><text class="t" x="650" y="452" text-anchor="middle">FDDT + WavLM</text><text class="t" x="650" y="470" text-anchor="middle">upper layers</text><text class="s" x="650" y="490" text-anchor="middle">run once per speaker</text>
           <circle cx="552" cy="424" r="12" fill="var(--ink)"/><text x="552" y="429" text-anchor="middle" style="fill:var(--bg);font-weight:700;font-size:12px">4</text></g>
         <g class="pop" style="--i:9"><rect class="box" x="814" y="422" width="146" height="96" rx="12"/>
           <text class="t" x="887" y="452" text-anchor="middle">CTC + attention</text><text class="t" x="887" y="470" text-anchor="middle">decoder</text><text class="s" x="887" y="490" text-anchor="middle">words + timings</text>
@@ -401,7 +402,7 @@
       <ol class="parts">
         <li><span><b>Shared lower encoder.</b> WavLM Base+ up to the split layer, frozen at first, one pass per window (1500 frames of 768 dimensions). Light fine-tuning is tested later, since fine-tuning WavLM lowers DER in DiariZen.</span></li>
         <li><span><b>Diarisation module.</b> The improved DiaPer from Step 1: a learned weighted sum of the lower layers, a small convolution down to 100 ms frames, a state-space frame encoder, a Perceiver decoder with 128 latents and ten attractors. It predicts each speaker's activity and whether each attractor is a real speaker, and starts from our pre-trained DiaPer.</span></li>
-        <li><span><b>Diarisation conditioning.</b> Each found speaker's activity becomes a soft STNO mask. Before every upper layer, a frame-level diarisation-dependent transformation (FDDT) blends four affine transforms, one per class, weighted by the mask, initialised so the model first behaves like plain WavLM. Full and diagonal transforms are compared.</span></li>
+        <li><span><b>Diarisation conditioning.</b> Each found speaker's activity becomes a soft STNO mask. Before every upper layer, a frame-level diarisation-dependent transformation (FDDT) blends four affine transforms, one per class, weighted by the mask,<span class="cite">[<a href="#ref-dicow" title="Polok, A., et al. (2026). DiCoW: Diarization-conditioned Whisper for target speaker automatic speech recognition. Computer Speech &amp; Language, 95, 101841.">14</a>]</span> initialised so the model first behaves like plain WavLM. Full and diagonal transforms are compared.</span></li>
         <li><span><b>Per-speaker upper encoder.</b> WavLM layers above the split, trainable, run once per speaker in one batch. Where to split (after layer 3, 4, 6 or 8) is part of the size study, because early layers hold more speaker information and deeper layers more word information.</span></li>
         <li><span><b>Decoder.</b> A CTC head and a six-layer attention decoder, decoded jointly as in DiCoW, which has shown that its conditioning also works with such a non-Whisper model. Long recordings are handled by linking attractors across neighbouring windows with a speaker memory.</span></li>
       </ol>
@@ -411,7 +412,7 @@
       <h3 style="margin-top:0">Try it: how the diariser steers the recogniser</h3>
       <p style="font-size:17px">Pick a target speaker. The mask tells the upper encoder, frame by frame, whether the target is silent, alone, overlapped by someone else, or whether only other people speak.</p>
     </div>
-    <div class="stno" data-reveal>
+    <div class="stno scope" data-reveal>
       <div class="pick" role="group" aria-label="Choose the target speaker">
         <span class="muted">Target speaker:</span>
         <button type="button" data-t="0" aria-pressed="true"><i style="background:var(--s1)"></i>Speaker 1</button>
@@ -448,9 +449,9 @@
       <p>State-space encoders cost time linear in the sequence length, so they also allow longer training windows. ConBiMamba keeps the Conformer's convolution and replaces only its self-attention with bidirectional Mamba, which makes it a safe middle ground if pure Mamba encoders give no gain inside the attractor model. Mamba-2 is tested as the faster successor. Each change is measured separately, so the project reports how much of the gap each one closes.</p>
     </div>
 
-    <figure class="plate" style="margin-top:34px">
+    <figure class="plate scope" style="margin-top:34px">
       <h3 style="margin:0 0 6px;font-size:18px">How big is the gap? Diarisation error on far-field AMI</h3>
-      <p class="small" style="margin:0 0 26px">DER in %, collar 0 s, lower is better. The dashed line is the C1 target.</p>
+      <p class="small" style="margin:0 0 26px">DER in %, collar 0 s, lower is better. The dashed line is the C1 target.<span class="cite">[<a href="#ref-han" title="Han, J., et al. (2025). Leveraging self-supervised learning for speaker diarization (DiariZen). Proc. ICASSP.">7</a>, <a href="#ref-liao" title="Liao, Z., et al. (2026). Dual-strategy-enhanced ConBiMamba for neural speaker diarization. arXiv:2601.19472.">16</a>]</span></p>
       <div class="gap" data-anim role="img" aria-label="Bar chart. DiaPer with filterbank, our reproduction: 41.8% DER. ConBiMamba with WavLM, our reproduction: 18.3%. ConBiMamba published: 16.7%. DiariZen with fine-tuned WavLM, published: 15.4%. Target for C1: 17% or lower.">
         <div class="grow"><div class="nm">DiaPer, filterbank<small>our reproduction</small></div><div class="bk"><i style="--v:41.8;--i:0;background:var(--bad)"></i><span class="target-line"><em>C1 target ≤ 17</em></span></div><div class="v bad">41.8</div></div>
         <div class="grow"><div class="nm">ConBiMamba, WavLM<small>our reproduction</small></div><div class="bk"><i style="--v:18.3;--i:1;background:var(--faint)"></i><span class="target-line"></span></div><div class="v">18.3</div></div>
@@ -474,14 +475,14 @@
     <div class="steps" data-reveal>
       <div class="step" style="--k:var(--c1);--kt:var(--c1-t)"><div class="lab">Step 1 · Strengthen</div><h3>Bring DiaPer close to state of the art</h3><p>WavLM features, state-space frame encoders and far-field training, until the attractor diariser comes close to hybrid systems such as DiariZen.</p><span class="when">C1 · months 4 to 18</span></div>
       <div class="step" style="--k:var(--c2);--kt:var(--c2-t)"><div class="lab">Step 2 · Build and train together</div><h3>One network, trained on its own outputs</h3><p>Build the unified model, train it in stages from simulated to real meetings and from perfect to predicted masks, compare it with DiCoW-style cascades, and report size and compute.</p><span class="when">C2, C3 · months 13 to 33</span></div>
-      <div class="step" style="--k:var(--c4);--kt:var(--c4-t)"><div class="lab">Step 3 · Test and extend</div><h3>Hard cases, then German</h3><p>Test every design under one protocol, with heavy overlap, up to ten speakers and long recordings, then repeat the recipe for German meetings.</p><span class="when">C4 · months 28 to 45</span></div>
+      <div class="step" style="--k:var(--c4);--kt:var(--c4-t)"><div class="lab">Step 3 · Test and extend</div><h3>Hard cases, then new languages</h3><p>Test every design under one protocol, with heavy overlap, up to ten speakers and long recordings, then repeat the recipe for a low-resource language.</p><span class="when">C4 · months 28 to 45</span></div>
     </div>
     <div class="only-glance">
       <h3 data-reveal>Research questions</h3>
       <div class="rqs">
         <div class="rq" data-reveal><b>RQ1</b><p>Can an end-to-end attractor diariser match hybrid state of the art, while still handling three or more overlapping speakers?</p></div>
         <div class="rq" data-reveal style="--d:1"><b>RQ2</b><p>Does one jointly trained network beat a cascade built from the same parts?</p></div>
-        <div class="rq" data-reveal style="--d:2"><b>RQ3</b><p>How small can the model be, and does the recipe carry over to German?</p></div>
+        <div class="rq" data-reveal style="--d:2"><b>RQ3</b><p>How small can the model be, and does the recipe carry over to low-resource languages?</p></div>
       </div>
     </div>
   </div>
@@ -501,11 +502,11 @@
       <tbody>
         <tr><td>Simulated mixtures</td><td data-h="Use">Pre-training, controlled tests</td><td data-h="Why">Built from single-speaker corpora (LibriSpeech for English), with control over 1 to 10 speakers and the overlap ratio, including three or more at once.</td></tr>
         <tr><td>AMI (far-field, headset)</td><td data-h="Use">Main training and test</td><td data-h="Why">Standard meeting benchmark, three to five speakers per meeting.</td></tr>
-        <tr><td>NOTSOFAR-1</td><td data-h="Use">Main training and test</td><td data-h="Why">Real far-field office meetings, three to eight speakers, about 25% overlap; DiCoW and SE-DiCoW report on it.</td></tr>
+        <tr><td>NOTSOFAR-1</td><td data-h="Use">Main training and test</td><td data-h="Why">Real far-field office meetings, three to eight speakers, about 25% overlap; DiCoW and SE-DiCoW report on it.<span class="cite">[<a href="#ref-vinnikov" title="Vinnikov, A., et al. (2024). NOTSOFAR-1 challenge: New datasets, baseline, and tasks for distant meeting transcription. Proc. Interspeech.">20</a>]</span></td></tr>
         <tr><td>CHiME-6</td><td data-h="Use">Hard test</td><td data-h="Why">Far-field dinner parties with heavy overlap.</td></tr>
         <tr><td>CALLHOME</td><td data-h="Use">Held-out test</td><td data-h="Why">Telephone calls, mostly two speakers; tests transfer to new conditions.</td></tr>
         <tr><td>DIHARD 2 &amp; 3, VoxCeleb</td><td data-h="Use">Optional</td><td data-h="Why">Speaker labels only; extra data for the diariser.</td></tr>
-        <tr><td>Multilingual LibriSpeech (German), Spoken Wikipedia Corpus</td><td data-h="Use">German pre-training</td><td data-h="Why">Single-speaker German speech for simulated German meetings; real German conversations are kept for fine-tuning and testing.</td></tr>
+        <tr><td>Single-speaker corpora in the target language (e.g. Multilingual LibriSpeech, Common Voice)</td><td data-h="Use">Low-resource pre-training</td><td data-h="Why">Single-speaker speech for simulated meetings in the new language; the little real conversation available is kept for fine-tuning and testing.</td></tr>
       </tbody>
     </table>
     </div>
@@ -518,7 +519,7 @@
     <div class="head" data-reveal>
       <p class="eyebrow">5 · Methodology · Training</p>
       <h2>Training in five stages</h2>
-      <p>The loss has three parts. The two word losses are summed over speakers; the diarisation loss is the DiaPer loss (a permutation-invariant activity loss, a speaker-existence loss and an entropy term).</p>
+      <p>The loss has three parts. The two word losses are summed over speakers; the diarisation loss is the DiaPer loss (a permutation-invariant activity loss, a speaker-existence loss and an entropy term).<span class="cite">[<a href="#ref-landini" title="Landini, F., Diez, M., Stafylakis, T., &amp; Burget, L. (2024). DiaPer: End-to-end neural diarization with Perceiver-based attractors. IEEE/ACM Transactions on Audio, Speech, and Language Processing.">6</a>]</span></p>
     </div>
     <div class="loss" data-reveal>𝓛 = 𝓛<sub>att</sub> + λ<sub>1</sub> 𝓛<sub>CTC</sub> + λ<sub>2</sub> 𝓛<sub>diar</sub></div>
     <p class="text" data-reveal>The permutation found by the diarisation loss also decides which reference transcript belongs to which predicted speaker; a predicted speaker who does not exist gets an empty transcript. Because a frame-level speaker loss can hurt recognition in other joint systems, λ<sub>1</sub> and λ<sub>2</sub> are swept.</p>
@@ -527,7 +528,7 @@
       <li style="--k:var(--accent)" data-reveal><div><h4>Teach the recogniser single-speaker speech</h4><p>Upper layers, CTC head and decoder, with the conditioning fixed to "target only".</p></div></li>
       <li style="--k:var(--accent)" data-reveal><div><h4>Learn to follow a mask</h4><p>Train the conditioning layers with oracle masks on simulated and real meetings, as in DiCoW.</p><div class="mask-meter" aria-label="Mostly oracle masks"><i style="width:100%;background:var(--faint)"></i></div><small style="font-family:var(--sans);font-size:12.5px">oracle (perfect) masks</small></div></li>
       <li style="--k:var(--c2)" data-reveal><div><h4>Switch to its own masks and train together</h4><p>Replace oracle masks step by step with the diariser's own soft outputs and train both parts jointly, with and without the word loss flowing back into the diariser. Soft, hard and straight-through masks are compared.</p><div class="mask-meter" aria-label="From oracle to predicted masks"><i style="width:30%;background:var(--faint)"></i><i style="width:70%;background:var(--c2)"></i></div><small style="font-family:var(--sans);font-size:12.5px">oracle → <span class="c2">the diariser's own predicted masks</span></small></div></li>
-      <li style="--k:var(--c4)" data-reveal><div><h4>Fine-tune and extend</h4><p>Fine-tune on each real benchmark, then repeat the recipe for German with a multilingual encoder.</p></div></li>
+      <li style="--k:var(--c4)" data-reveal><div><h4>Fine-tune and extend</h4><p>Fine-tune on each real benchmark, then repeat the recipe for a low-resource language with a multilingual encoder.</p></div></li>
     </ol>
 
     <h3 data-reveal>What the model is compared with</h3>
@@ -551,7 +552,7 @@
       <div class="card" data-reveal style="--d:1"><h3>Who said what</h3><p>tcpWER with a 5 s collar is the main metric, as in DiCoW; cpWER ignores word times.</p></div>
       <div class="card" data-reveal style="--d:2"><h3>What was said</h3><p>ORC-WER and its time-constrained form, which ignore who said it.</p></div>
     </div>
-    <p class="text" style="margin-top:20px" data-reveal>Every result is reported with oracle and with predicted diarisation, and the gap between them, scored with MeetEval and CHiME-8 text normalisation, next to parameters, compute per speaker and GPU hours. Results are split by overlap level (including three or more at once), number of speakers, and region (turn boundary or long single-speaker stretch).</p>
+    <p class="text" style="margin-top:20px" data-reveal>Every result is reported with oracle and with predicted diarisation, and the gap between them, scored with MeetEval and CHiME-8 text normalisation,<span class="cite">[<a href="#ref-cornell" title="Cornell, S., et al. (2024). The CHiME-8 DASR challenge for generalizable and array agnostic distant automatic speech recognition and diarization. Proc. CHiME Workshop.">19</a>, <a href="#ref-vonneumann" title="von Neumann, T., Boeddeker, C., Delcroix, M., &amp; Haeb-Umbach, R. (2023). MeetEval: A toolkit for computation of word error rates for meeting transcription systems. Proc. CHiME Workshop.">30</a>]</span> next to parameters, compute per speaker and GPU hours. Results are split by overlap level (including three or more at once), number of speakers, and region (turn boundary or long single-speaker stretch).</p>
     <h3 data-reveal>Success criteria</h3>
     <div data-reveal>
     <table class="tbl stack">
@@ -560,7 +561,7 @@
         <tr><td>RQ1 · C1</td><td data-h="Success means">The improved DiaPer reaches DER within 10% (relative) of DiariZen on AMI and NOTSOFAR-1, with fewer missed speakers when three or more people overlap.</td></tr>
         <tr><td>RQ2 · C2</td><td data-h="Success means">Lower tcpWER than DiCoW with our diariser (B2) on AMI and NOTSOFAR-1, and half its oracle-to-real gap.</td></tr>
         <tr><td>RQ3 · C3</td><td data-h="Success means">With real diarisation, close to the published DiCoW family (B1) with a clearly smaller model; better speaker counting for four or more speakers; single-speaker WER close to the same model without conditioning.</td></tr>
-        <tr><td>German · C4</td><td data-h="Success means">Lower tcpWER than a German cascade built from the same data.</td></tr>
+        <tr><td>New language · C4</td><td data-h="Success means">Lower tcpWER than a cascade built from the same data in the new language.</td></tr>
         <tr><td>Recipe</td><td data-h="Success means">Model size, GPU type and GPU hours published; the recipe runs on a small number of GPUs.</td></tr>
       </tbody>
     </table>
@@ -585,9 +586,9 @@
         <tr><td>WavLM has no text pre-training, so word accuracy is below Whisper's</td><td data-h="Mitigation">Report word accuracy next to size and compare designs of equal size; pre-train the recogniser on single-speaker data with a CTC and attention decoder.</td></tr>
         <tr><td>The word loss hurts the diariser, or the reverse</td><td data-h="Mitigation">Compare with and without the word loss reaching the diariser and sweep the loss weights; a stop-gradient is the fallback.</td></tr>
         <tr><td>The per-speaker part costs too much with many speakers</td><td data-h="Mitigation">The lower encoder runs once; the split is chosen for cost, speakers run in one batch, and compute per speaker is reported.</td></tr>
-        <tr><td>Fully overlapped speech gives near-identical masks for two speakers</td><td data-h="Mitigation">Add a self-enrolment segment as in SE-DiCoW, and report results by overlap level.</td></tr>
+        <tr><td>Fully overlapped speech gives near-identical masks for two speakers</td><td data-h="Mitigation">Add a self-enrolment segment as in SE-DiCoW,<span class="cite">[<a href="#ref-sedicow" title="Polok, A., et al. (2026). SE-DiCoW: Self-enrolled diarization-conditioned Whisper. arXiv:2601.19194.">2</a>]</span> and report results by overlap level.</td></tr>
         <tr><td>Speaker labels change between 30-second windows</td><td data-h="Mitigation">Link speakers across windows by their attractors and a speaker memory; report DER and tcpWER on full recordings.</td></tr>
-        <tr><td>Little transcribed multi-speaker German</td><td data-h="Mitigation">Multilingual encoder, simulated German meetings, and a measured curve of how much real conversation is needed.</td></tr>
+        <tr><td>Little transcribed multi-speaker data in the new language</td><td data-h="Mitigation">Multilingual encoder, simulated meetings, and a measured curve of how much real conversation is needed.</td></tr>
       </tbody>
     </table>
     </div>
@@ -605,7 +606,7 @@
       <article class="cc k1" data-reveal><span class="badge">C1</span><h3>An open end-to-end diariser near state of the art</h3><p>Useful on its own as a trainable alternative to hybrid pipelines.</p></article>
       <article class="cc k2" data-reveal style="--d:1"><span class="badge">C2</span><h3>Evidence on joint training</h3><p>Whether training together removes the gap between perfect and real diarisation.</p></article>
       <article class="cc k3" data-reveal style="--d:2"><span class="badge">C3</span><h3>A smaller multi-speaker recogniser</h3><p>One shared encoder, with size and compute reported next to accuracy.</p></article>
-      <article class="cc k4" data-reveal style="--d:3"><span class="badge">C4</span><h3>A tested recipe for German</h3><p>And a measure of how much real data a new language needs.</p></article>
+      <article class="cc k4" data-reveal style="--d:3"><span class="badge">C4</span><h3>A recipe for low-resource languages</h3><p>And a measure of how much real data a new language needs.</p></article>
     </div>
     <p class="text" style="margin-top:26px" data-reveal><b>Why it matters.</b> Speaker-attributed transcripts are needed for meeting minutes, doctor–patient consultations, call centres, live captions for deaf and hard-of-hearing people, and court and parliament records. A compact model that needs no separate diariser can run on local hardware, which helps keep sensitive audio on site.</p>
   </div>
@@ -619,20 +620,20 @@
       <h2>Four years, three steps, three papers and a thesis</h2>
       <p>Tasks overlap on purpose: the unified model starts with the best diariser available and switches to the improved one as soon as Step 1 delivers.</p>
     </div>
-    <div class="gantt" data-anim role="img" aria-label="Gantt chart over 48 months. T1 setup and DiCoW baselines, months 1 to 9. T2 improved DiaPer, months 4 to 18. T3 unified model and joint training, months 13 to 27. T4 size and comparison, months 22 to 33. T5 hard cases, months 28 to 39. T6 German meetings, months 34 to 45. T7 recipe, release and thesis, months 37 to 48. Milestones at months 9, 18, 27, 33, 39, 45 and 48; papers at months 18, 33 and 45.">
+    <div class="gantt scope" data-anim role="img" aria-label="Gantt chart over 48 months. T1 setup and DiCoW baselines, months 1 to 9. T2 improved DiaPer, months 4 to 18. T3 unified model and joint training, months 13 to 27. T4 size and comparison, months 22 to 33. T5 hard cases, months 28 to 39. T6 low-resource languages, months 34 to 45. T7 recipe, release and thesis, months 37 to 48. Milestones at months 9, 18, 27, 33, 39, 45 and 48; papers at months 18, 33 and 45.">
       <div class="g-row g-head"><div class="g-name">Task</div><div class="g-track"><span>Year 1</span><span>Year 2</span><span>Year 3</span><span>Year 4</span></div></div>
       <div class="g-row"><div class="g-name">T1 Setup, DiCoW baselines<small>months 1–9</small></div><div class="g-track half"><span class="g-bar" style="--a:1;--b:9;--i:0;background:var(--faint)"></span></div></div>
       <div class="g-row"><div class="g-name">T2 Improved DiaPer <span class="c1">C1</span><small>months 4–18</small></div><div class="g-track half"><span class="g-bar" style="--a:4;--b:18;--i:1;background:var(--c1)"></span></div></div>
       <div class="g-row"><div class="g-name">T3 Unified model, joint training <span class="c2">C2</span><small>months 13–27</small></div><div class="g-track half"><span class="g-bar" style="--a:13;--b:27;--i:2;background:var(--c2)"></span></div></div>
       <div class="g-row"><div class="g-name">T4 Size and comparison <span class="c3">C3</span><small>months 22–33</small></div><div class="g-track half"><span class="g-bar" style="--a:22;--b:33;--i:3;background:var(--c3)"></span></div></div>
       <div class="g-row"><div class="g-name">T5 Hard cases<small>months 28–39</small></div><div class="g-track half"><span class="g-bar" style="--a:28;--b:39;--i:4;background:var(--accent)"></span></div></div>
-      <div class="g-row"><div class="g-name">T6 German meetings <span class="c4">C4</span><small>months 34–45</small></div><div class="g-track half"><span class="g-bar" style="--a:34;--b:45;--i:5;background:var(--c4)"></span></div></div>
+      <div class="g-row"><div class="g-name">T6 Low-resource languages <span class="c4">C4</span><small>months 34–45</small></div><div class="g-track half"><span class="g-bar" style="--a:34;--b:45;--i:5;background:var(--c4)"></span></div></div>
       <div class="g-row"><div class="g-name">T7 Recipe, release, thesis<small>months 37–48</small></div><div class="g-track half"><span class="g-bar" style="--a:37;--b:48;--i:6;background:var(--faint)"></span></div></div>
       <div class="g-row"><div class="g-name">Papers</div><div class="g-track half">
         <span class="mark" style="--m:18"><div class="star">★</div>P1</span><span class="mark" style="--m:33"><div class="star">★</div>P2</span><span class="mark" style="--m:45"><div class="star">★</div>P3</span></div></div>
       <div class="g-row"><div class="g-name">Milestones</div><div class="g-track half">
         <span class="mark" style="--m:9"><div class="dmd"></div>M1</span><span class="mark" style="--m:18"><div class="dmd"></div>M2</span><span class="mark" style="--m:27"><div class="dmd"></div>M3</span><span class="mark" style="--m:33"><div class="dmd"></div>M4</span><span class="mark" style="--m:39"><div class="dmd"></div>M5</span><span class="mark" style="--m:45"><div class="dmd"></div>M6</span><span class="mark" style="--m:47.6"><div class="dmd"></div>M7</span></div></div>
-      <div class="legend" style="margin-top:18px"><span><i class="sq" style="background:var(--c1)"></i>Strengthen</span><span><i class="sq" style="background:var(--c2)"></i>Build and train</span><span><i class="sq" style="background:var(--c3)"></i>Size</span><span><i class="sq" style="background:var(--accent)"></i>Hard cases</span><span><i class="sq" style="background:var(--c4)"></i>Extend to German</span><span><i class="sq" style="background:var(--faint)"></i>Setup, release</span><span>◆ milestone</span><span><span class="c4">★</span> paper submission</span></div>
+      <div class="legend" style="margin-top:18px"><span><i class="sq" style="background:var(--c1)"></i>Strengthen</span><span><i class="sq" style="background:var(--c2)"></i>Build and train</span><span><i class="sq" style="background:var(--c3)"></i>Size</span><span><i class="sq" style="background:var(--accent)"></i>Hard cases</span><span><i class="sq" style="background:var(--c4)"></i>Low-resource languages</span><span><i class="sq" style="background:var(--faint)"></i>Setup, release</span><span>◆ milestone</span><span><span class="c4">★</span> paper submission</span></div>
     </div>
     <ul class="ms" data-reveal>
       <li><b>M1 · m9</b><span>Data, simulation and scoring pipeline run; DiCoW baselines reproduced.</span></li>
@@ -640,7 +641,7 @@
       <li><b>M3 · m27</b><span>Unified model trained jointly on English with its own masks (C2).</span></li>
       <li><b>M4 · m33</b><span>Joint-training, size and DiCoW comparison done; paper 2 (C2, C3).</span></li>
       <li><b>M5 · m39</b><span>Hard-case results complete.</span></li>
-      <li><b>M6 · m45</b><span>German results complete; paper 3 (C4).</span></li>
+      <li><b>M6 · m45</b><span>Low-resource language results complete; paper 3 (C4).</span></li>
       <li><b>M7 · m48</b><span>Recipe released, thesis submitted.</span></li>
     </ul>
 
@@ -650,9 +651,9 @@
         <div class="task" data-reveal><div class="id">T1<small>m1–9</small></div><div><p><b>Setup and DiCoW baselines.</b> Collect the benchmarks, build a simulation pipeline for one to ten speakers with set overlap, set up MeetEval scoring with CHiME-8 normalisation, run the public DiCoW and SE-DiCoW models with oracle and DiariZen diarisation, and fix the data splits.</p><p class="out">Output: pipeline, reproduced DiCoW results, first draft of the test protocol (O6).</p></div></div>
         <div class="task" style="--k:var(--c1)" data-reveal><div class="id c1">T2<small>m4–18</small></div><div><p><b>Improved DiaPer (RQ1, O1, C1).</b> WavLM input; self-attention against bidirectional Mamba, ConBiMamba and Mamba-2; far-field simulation, speaker-change loss, fine-tuning on AMI, NOTSOFAR-1 and CHiME-6; comparison with pyannote and DiariZen.</p><p class="out">Output: the improved diariser and paper 1.</p></div></div>
         <div class="task" style="--k:var(--c2)" data-reveal><div class="id c2">T3<small>m13–27</small></div><div><p><b>Unified model and joint training (RQ2, O2, C2).</b> Build the shared lower encoder, attractor module, conditioned upper layers and decoder; train in the five stages; move from oracle to predicted masks; compare soft, hard and straight-through masks. Until T2 ends, use the best diariser found so far.</p><p class="out">Output: a trained unified model.</p></div></div>
-        <div class="task" style="--k:var(--c3)" data-reveal><div class="id c3">T4<small>m22–33</small></div><div><p><b>Size and comparison with DiCoW (RQ2, RQ3, O3, O4, C3).</b> Split-layer study, size against accuracy, comparison with B1, B2 and B3, ablations with two seeds and paired bootstrap tests, parameters and GPU hours for every design.</p><p class="out">Output: paper 2.</p></div></div>
+        <div class="task" style="--k:var(--c3)" data-reveal><div class="id c3">T4<small>m22–33</small></div><div><p><b>Size and comparison with DiCoW (RQ2, RQ3, O3, O4, C3).</b> Split-layer study, size against accuracy, comparison with B1, B2 and B3, ablations with two seeds and paired bootstrap tests,<span class="cite">[<a href="#ref-bisani" title="Bisani, M., &amp; Ney, H. (2004). Bootstrap estimates for confidence intervals in ASR performance evaluation. Proc. ICASSP.">31</a>]</span> parameters and GPU hours for every design.</p><p class="out">Output: paper 2.</p></div></div>
         <div class="task" style="--k:var(--accent)" data-reveal><div class="id">T5<small>m28–39</small></div><div><p><b>Hard cases (RQ1, RQ3).</b> Heavy overlap, two to ten speakers, three or more at once, long recordings; speaker memory across windows; self-enrolment for fully overlapped speech if needed.</p><p class="out">Output: results and fixes for the weak cases.</p></div></div>
-        <div class="task" style="--k:var(--c4)" data-reveal><div class="id c4">T6<small>m34–45</small></div><div><p><b>German meetings (RQ3, O5, C4).</b> Multilingual encoder, simulated German meetings from single-speaker corpora, real German conversation for fine-tuning and testing, and a curve of how much real data is needed.</p><p class="out">Output: German results and paper 3.</p></div></div>
+        <div class="task" style="--k:var(--c4)" data-reveal><div class="id c4">T6<small>m34–45</small></div><div><p><b>Low-resource languages (RQ3, O5, C4).</b> Multilingual encoder, simulated meetings from single-speaker corpora in the target language, the little real conversation available for fine-tuning and testing, and a curve of how much real data is needed.</p><p class="out">Output: results for a new language and paper 3.</p></div></div>
         <div class="task" data-reveal><div class="id">T7<small>m37–48</small></div><div><p><b>Recipe, release and thesis (O6).</b> Code, test protocol and checkpoints where licences allow, with a table of parameters and GPU hours; thesis writing. Months 43 to 48 also serve as a buffer.</p><p class="out">Output: public release and thesis.</p></div></div>
       </div>
     </div>
@@ -667,7 +668,7 @@
       <h2>Both halves of the model already run</h2>
     </div>
     <div class="grid">
-      <div class="card" data-reveal><h3 class="c1">Diarisation</h3><p>DiaPer reproduced and trained for one to five speakers on about 12,400 hours of simulated meetings, with fine-tuning per dataset. With 20 attractors it reaches 26.5% DER on the AMI headset mix and 41.8% on far-field AMI, better than the published 30.5% and 51.0%.</p><p>ConBiMamba reproduced on WavLM features: 18.3% DER on far-field AMI, close to the published 16.7%; the difference is mainly due to our LibriSpeech-based simulated data.</p></div>
+      <div class="card" data-reveal><h3 class="c1">Diarisation</h3><p>DiaPer reproduced and trained for one to five speakers on about 12,400 hours of simulated meetings, with fine-tuning per dataset. With 20 attractors it reaches 26.5% DER on the AMI headset mix and 41.8% on far-field AMI, better than the published 30.5% and 51.0%.<span class="cite">[<a href="#ref-landini" title="Landini, F., Diez, M., Stafylakis, T., &amp; Burget, L. (2024). DiaPer: End-to-end neural diarization with Perceiver-based attractors. IEEE/ACM Transactions on Audio, Speech, and Language Processing.">6</a>]</span></p><p>ConBiMamba reproduced on WavLM features: 18.3% DER on far-field AMI, close to the published 16.7%; the difference is mainly due to our LibriSpeech-based simulated data.</p></div>
       <div class="card" data-reveal style="--d:1"><h3 class="c2">Diarisation-conditioned ASR</h3><p>The DiCoW and SE-DiCoW training and inference code and checkpoints are public, and they already run in our setup. This lets T1 reproduce the baselines and lets T3 and T4 reuse the conditioning layers (FDDT) and scoring.</p></div>
       <div class="card" data-reveal style="--d:2"><h3>Data</h3><p>AMI, NOTSOFAR-1, CHiME-6 and ICSI for real meetings; LibriSpeech for simulation and the Libri2Mix, Libri3Mix and LibriSpeechMix test sets; AliMeeting, AISHELL-4 and MagicData-RAMC for diarisation only.</p></div>
     </div>
@@ -691,45 +692,47 @@
       <div class="card" data-reveal style="--d:1"><h3>Courts, parliaments, media</h3><p>Per-speaker records of hearings, debates and interviews, and searchable archives.</p></div>
       <div class="card" data-reveal style="--d:2"><h3>Education and research</h3><p>Seminars and oral exams transcribed per speaker; transcripts for linguistics and the social sciences.</p></div>
     </div>
-    <p class="text" style="margin-top:22px" data-reveal><b>Why this design matters.</b> It is small and needs no separate diariser, so it can be deployed locally, which helps with data-protection rules such as the GDPR. It handles three or more people talking at once and up to ten speakers. The German results show how much real data a new language needs, which helps bring meeting transcription to more European languages. For research, the release of code, test protocol and checkpoints lets other groups compare under the same metrics as DiCoW, and the improved attractor diariser is useful on its own.</p>
+    <p class="text" style="margin-top:22px" data-reveal><b>Why this design matters.</b> It is small and needs no separate diariser, so it can be deployed locally, which helps with data-protection rules such as the GDPR. It handles three or more people talking at once and up to ten speakers. The low-resource results show how much real data a new language needs, which helps bring meeting transcription to more European languages. For research, the release of code, test protocol and checkpoints lets other groups compare under the same metrics as DiCoW, and the improved attractor diariser is useful on its own.</p>
   </div>
 </section>
 
-<!-- ================= REFERENCES (detailed) ================= -->
-<section class="band tint only-detailed" id="d-refs">
+<!-- ================= REFERENCES ================= -->
+<section class="band tint" id="references">
   <div class="wrap">
-    <div class="head"><p class="eyebrow">References</p><h2>Key references</h2></div>
-    <div class="refs">
-      <p>Chen, S., et al. (2022). WavLM: Large-scale self-supervised pre-training for full stack speech processing. <i>IEEE JSTSP</i>.</p>
-      <p>Cornell, S., et al. (2024). The CHiME-8 DASR challenge. <i>Proc. CHiME</i>.</p>
-      <p>Dao, T., &amp; Gu, A. (2024). Transformers are SSMs: Generalized models and efficient algorithms through structured state space duality (Mamba-2). <i>Proc. ICML</i>.</p>
-      <p>Han, J., et al. (2025). Leveraging self-supervised learning for speaker diarization (DiariZen). <i>Proc. ICASSP</i>.</p>
-      <p>Hirano, Y., &amp; Sakti, S. (2025). SC-SOT: Conditioning the decoder on diarized speaker information for end-to-end overlapped speech recognition. <i>Proc. Interspeech</i>.</p>
-      <p>Horiguchi, S., et al. (2020). End-to-end speaker diarization for an unknown number of speakers with encoder-decoder based attractors. <i>Proc. Interspeech</i>.</p>
-      <p>Huo et al. (2026). TagSpeech (joint recognition and diarisation with time anchors).</p>
-      <p>Kanda, N., et al. (2020). Serialized output training for end-to-end overlapped speech recognition. <i>Proc. Interspeech</i>.</p>
-      <p>Kocour, M., et al. (2025). Adapting diarization-conditioned Whisper for end-to-end multi-talker speech recognition. arXiv:2510.03723.</p>
-      <p>Landini, F., et al. (2024). DiaPer: End-to-end neural diarization with Perceiver-based attractors. <i>IEEE/ACM TASLP</i>.</p>
-      <p>Lanzendörfer, L. A., et al. (2025). Benchmarking diarization models. arXiv:2509.26177.</p>
-      <p>Liao, Z., et al. (2026). Dual-strategy-enhanced ConBiMamba for neural speaker diarization. arXiv:2601.19472.</p>
-      <p>Park, T., et al. (2025). Sortformer: Seamless integration of speaker diarization and ASR by bridging timestamps and tokens.</p>
-      <p>Plaquet, A., &amp; Bredin, H. (2023). Powerset multi-class cross entropy loss for neural speaker diarization. <i>Proc. Interspeech</i>.</p>
-      <p>Plaquet, A., et al. (2024). Mamba-based segmentation model for speaker diarization. arXiv:2410.06459.</p>
-      <p>Polok, A., et al. (2026). DiCoW: Diarization-conditioned Whisper for target speaker automatic speech recognition. <i>Computer Speech &amp; Language</i>, 95.</p>
-      <p>Polok, A., et al. (2026). SE-DiCoW: Self-enrolled diarization-conditioned Whisper. arXiv:2601.19194.</p>
-      <p>Polok, A., et al. (2026). Grounding spoken LLMs in multi-speaker audio via diarization conditioning. arXiv:2606.18134.</p>
-      <p>Radford, A., et al. (2023). Robust speech recognition via large-scale weak supervision (Whisper). <i>Proc. ICML</i>.</p>
-      <p>Raghav, N. (2026). DiariZen explained: A tutorial for the open source state-of-the-art speaker diarization pipeline. arXiv:2604.21507.</p>
-      <p>Shakeel, M., et al. (2025). Unifying diarization, separation, and ASR with multi-speaker encoder. arXiv:2508.20474.</p>
-      <p>Shi et al. (2025). JEDIS-LLM (joint diarisation and recognition with a speaker cache).</p>
-      <p>Vinnikov, A., et al. (2024). NOTSOFAR-1 challenge: New datasets, baseline, and tasks for distant meeting transcription. <i>Proc. Interspeech</i>.</p>
-      <p>von Neumann, T., et al. (2023). MeetEval: A toolkit for computation of word error rates for meeting transcription systems. <i>Proc. CHiME</i>.</p>
-      <p>Wang, Q., et al. (2024). DiarizationLM: Speaker diarization post-processing with large language models.</p>
-      <p>Watanabe, S., et al. (2020). CHiME-6 challenge: Tackling multispeaker speech recognition for unsegmented recordings.</p>
-      <p>Yang, S., et al. (2021). SUPERB: Speech processing universal performance benchmark. <i>Proc. Interspeech</i>.</p>
-      <p>Yin et al. (2026). SpeakerLM (speaker-attributed recognition with a large language model).</p>
-    </div>
-    <p class="note">The full bibliography is in the written proposal.</p>
+    <div class="head"><p class="eyebrow">References</p><h2>References</h2><p>Numbers in square brackets in the text link here. Hover a number to see the source.</p></div>
+    <ol class="refs">
+      <li id="ref-plaquet23">Plaquet, A., &amp; Bredin, H. (2023). Powerset multi-class cross entropy loss for neural speaker diarization. <i>Proc. Interspeech</i>.</li>
+      <li id="ref-sedicow">Polok, A., et al. (2026). SE-DiCoW: Self-enrolled diarization-conditioned Whisper. arXiv:2601.19194.</li>
+      <li id="ref-radford">Radford, A., et al. (2023). Robust speech recognition via large-scale weak supervision (Whisper). <i>Proc. ICML</i>.</li>
+      <li id="ref-chen">Chen, S., et al. (2022). WavLM: Large-scale self-supervised pre-training for full stack speech processing. <i>IEEE Journal of Selected Topics in Signal Processing</i>.</li>
+      <li id="ref-horiguchi">Horiguchi, S., Fujita, Y., Watanabe, S., Xue, Y., &amp; Nagamatsu, K. (2020). End-to-end speaker diarization for an unknown number of speakers with encoder-decoder based attractors. <i>Proc. Interspeech</i>.</li>
+      <li id="ref-landini">Landini, F., Diez, M., Stafylakis, T., &amp; Burget, L. (2024). DiaPer: End-to-end neural diarization with Perceiver-based attractors. <i>IEEE/ACM Transactions on Audio, Speech, and Language Processing</i>.</li>
+      <li id="ref-han">Han, J., et al. (2025). Leveraging self-supervised learning for speaker diarization (DiariZen). <i>Proc. ICASSP</i>.</li>
+      <li id="ref-raghav">Raghav, N. (2026). DiariZen explained: A tutorial for the open source state-of-the-art speaker diarization pipeline. arXiv:2604.21507.</li>
+      <li id="ref-shi">Shi et al. (2025). JEDIS-LLM: joint diarisation and recognition with a speaker cache for long audio.</li>
+      <li id="ref-huo">Huo et al. (2026). TagSpeech: joint recognition and diarisation with time anchors.</li>
+      <li id="ref-kanda">Kanda, N., et al. (2020). Serialized output training for end-to-end overlapped speech recognition. <i>Proc. Interspeech</i>.</li>
+      <li id="ref-yin">Yin et al. (2026). SpeakerLM: speaker-attributed recognition with a large language model and optional speaker registration.</li>
+      <li id="ref-wang">Wang, Q., et al. (2024). DiarizationLM: Speaker diarization post-processing with large language models. <i>Proc. Interspeech</i>.</li>
+      <li id="ref-dicow">Polok, A., et al. (2026). DiCoW: Diarization-conditioned Whisper for target speaker automatic speech recognition. <i>Computer Speech &amp; Language</i>, 95, 101841.</li>
+      <li id="ref-plaquet24">Plaquet, A., Tawara, N., Delcroix, M., Horiguchi, S., Ando, A., &amp; Araki, S. (2024). Mamba-based segmentation model for speaker diarization. arXiv:2410.06459.</li>
+      <li id="ref-liao">Liao, Z., et al. (2026). Dual-strategy-enhanced ConBiMamba for neural speaker diarization. arXiv:2601.19472.</li>
+      <li id="ref-dao">Dao, T., &amp; Gu, A. (2024). Transformers are SSMs: Generalized models and efficient algorithms through structured state space duality (Mamba-2). <i>Proc. ICML</i>.</li>
+      <li id="ref-watanabe">Watanabe, S., et al. (2020). CHiME-6 challenge: Tackling multispeaker speech recognition for unsegmented recordings. <i>Proc. CHiME Workshop</i>.</li>
+      <li id="ref-cornell">Cornell, S., et al. (2024). The CHiME-8 DASR challenge for generalizable and array agnostic distant automatic speech recognition and diarization. <i>Proc. CHiME Workshop</i>.</li>
+      <li id="ref-vinnikov">Vinnikov, A., et al. (2024). NOTSOFAR-1 challenge: New datasets, baseline, and tasks for distant meeting transcription. <i>Proc. Interspeech</i>.</li>
+      <li id="ref-yang">Yang, S., et al. (2021). SUPERB: Speech processing Universal PERformance Benchmark. <i>Proc. Interspeech</i>.</li>
+      <li id="ref-park">Park, T., et al. (2025). Sortformer: Seamless integration of speaker diarization and ASR by bridging timestamps and tokens.</li>
+      <li id="ref-anguera">Anguera, X., Bozonnet, S., Evans, N., Fredouille, C., Friedland, G., &amp; Vinyals, O. (2012). Speaker diarization: A review of recent research. <i>IEEE Transactions on Audio, Speech, and Language Processing</i>, 20(2).</li>
+      <li id="ref-bredin">Bredin, H. (2023). pyannote.audio 2.1 speaker diarization pipeline: principle, benchmark, and recipe. <i>Proc. Interspeech</i>.</li>
+      <li id="ref-lanzendorfer">Lanzendörfer, L. A., Grötschla, F., Blaser, C., &amp; Wattenhofer, R. (2025). Benchmarking diarization models. arXiv:2509.26177.</li>
+      <li id="ref-hirano">Hirano, Y., &amp; Sakti, S. (2025). SC-SOT: Conditioning the decoder on diarized speaker information for end-to-end overlapped speech recognition. <i>Proc. Interspeech</i>.</li>
+      <li id="ref-shakeel">Shakeel, M., Sudo, Y., Peng, Y., Lin, C.-J., &amp; Watanabe, S. (2025). Unifying diarization, separation, and ASR with multi-speaker encoder. arXiv:2508.20474.</li>
+      <li id="ref-kocour">Kocour, M., et al. (2025). Adapting diarization-conditioned Whisper for end-to-end multi-talker speech recognition. arXiv:2510.03723.</li>
+      <li id="ref-dixtral">Polok, A., Cornell, S., Udupa, S., Černocký, J., Watanabe, S., &amp; Burget, L. (2026). Grounding spoken LLMs in multi-speaker audio via diarization conditioning. arXiv:2606.18134.</li>
+      <li id="ref-vonneumann">von Neumann, T., Boeddeker, C., Delcroix, M., &amp; Haeb-Umbach, R. (2023). MeetEval: A toolkit for computation of word error rates for meeting transcription systems. <i>Proc. CHiME Workshop</i>.</li>
+      <li id="ref-bisani">Bisani, M., &amp; Ney, H. (2004). Bootstrap estimates for confidence intervals in ASR performance evaluation. <i>Proc. ICASSP</i>.</li>
+    </ol>
   </div>
 </section>
 
@@ -743,7 +746,7 @@
     </div>
     <div class="only-detailed" data-reveal>
       <h2>In one sentence</h2>
-      <p class="text muted">Make the attractor diariser strong, put it inside the recogniser, train both together on one shared encoder, keep the model small, and show that it works in German too.</p>
+      <p class="text muted">Make the attractor diariser strong, put it inside the recogniser, train both together on one shared encoder, keep the model small, and show that it carries over to low-resource languages.</p>
       <div class="cta-row"><a class="btn ghost" href="#glance">Back to Research at a Glance</a><a class="btn" href="../">Homepage <span class="arr" aria-hidden="true">→</span></a></div>
     </div>
     <p class="note">Numbers marked as targets are goals, not achieved results. Published numbers come from the cited papers; reproductions are our own.</p>

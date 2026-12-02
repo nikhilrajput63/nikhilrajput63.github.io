@@ -95,3 +95,33 @@
     nums.forEach(n => io.observe(n));
   }
 })();
+
+/* Signal pulses: small glowing dots travel along every data-flow arrow,
+   and brighter pulses travel from the loss back towards the diariser along the gradient paths.
+   They are hidden by CSS whenever motion is off. */
+(() => {
+  const NS = 'http://www.w3.org/2000/svg';
+  document.querySelectorAll('.dia').forEach(svg => {
+    svg.querySelectorAll('path.flow, path.grad-flow').forEach((p, k) => {
+      const back = p.classList.contains('grad-flow');
+      const len = p.getTotalLength();
+      const n = back ? 3 : (len > 200 ? 2 : 1);
+      const dur = Math.max(1.6, len / (back ? 170 : 110));
+      const col = back ? (getComputedStyle(p).stroke || 'var(--c2)') : 'var(--accent)';
+      for (let i = 0; i < n; i++) {
+        const c = document.createElementNS(NS, 'circle');
+        c.setAttribute('class', 'pt');
+        c.setAttribute('r', back ? 4 : 3);
+        c.setAttribute('fill', back ? col : '#ffffff');
+        c.style.filter = `drop-shadow(0 0 ${back ? 6 : 4}px ${back ? col : 'rgb(157 184 255)'})`;
+        const m = document.createElementNS(NS, 'animateMotion');
+        m.setAttribute('dur', dur.toFixed(2) + 's');
+        m.setAttribute('repeatCount', 'indefinite');
+        m.setAttribute('begin', (-(dur / n) * i - k * 0.37).toFixed(2) + 's');
+        m.setAttribute('path', p.getAttribute('d'));
+        c.appendChild(m);
+        p.after(c);
+      }
+    });
+  });
+})();

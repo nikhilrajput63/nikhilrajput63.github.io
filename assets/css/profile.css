@@ -43,3 +43,11 @@
 .gallery figure.has-img{border:0;animation:gin .6s var(--ease) both}
 @keyframes gin{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
 .gallery img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+/* news photos and certificates */
+.news-media{display:flex;flex-wrap:wrap;gap:12px;margin-top:14px}
+.news-media a{display:flex;flex-direction:column;gap:6px;width:min(100%,15em);text-decoration:none;color:var(--soft);font:500 13.5px var(--sans)}
+.news-media img{display:block;width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:12px;border:1px solid var(--line);background:var(--panel);transition:transform .25s var(--ease),box-shadow .25s var(--ease)}
+.news-media a.doc{width:min(100%,9.5em)}
+.news-media a.doc img{aspect-ratio:775/1100;object-fit:contain;background:#fff}
+.news-media a:hover img{transform:translateY(-2px);box-shadow:var(--shadow)}
+.news-media a:hover{color:var(--ink)}

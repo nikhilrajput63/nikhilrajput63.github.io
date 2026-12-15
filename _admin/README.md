@@ -49,6 +49,18 @@ Uploading a file with the same name as an existing one **replaces** it.
 
 The homepage and the Profile page have separate photo folders, so you can use a different portrait on each.
 
+## 3. Event photos (conferences, talks, volunteering)
+
+Each event has its own folder inside `assets/img/events/`:
+
+| Folder | Files | Where they show |
+|---|---|---|
+| `events/bda-2026/` | `certificate.jpg` | Homepage BDA card, Profile news, CV publication |
+| `events/icvgip-2025/` | `auditorium.jpg`, `certificate.jpg` | Homepage ICVGIP card, Profile news, CV volunteering |
+
+**See the files:** [assets/img/events](https://github.com/nikhilrajput63/nikhilrajput63.github.io/tree/main/assets/img/events)
+For a new event, create a folder named `event-year` (for example `interspeech-2027`) and ask for it to be linked on the pages; event photos do not appear on their own.
+
 ---
 
 ## Rules

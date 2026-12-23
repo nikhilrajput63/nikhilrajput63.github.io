@@ -13,8 +13,8 @@ profile/index.html      Profile: position, supervisors, news, hobbies, gallery, 
 cv/index.html           CV (placeholder, to be filled in)
 phd-proposal/
   index.html            PhD proposal with two versions:
-                        #glance   = Research at a Glance (default)
-                        #detailed = Detailed Research Proposal
+                        #glance   = Short Proposal, a one-minute read (default)
+                        #detailed = Full Proposal, with all figures
   proposal.js           Version switch, hero waveform, STNO demo, count-up numbers
 assets/
   css/site.css          Shared design system (colours, type, cards, top bar, motion)
@@ -35,8 +35,8 @@ assets/
 
 ## Editing the proposal
 
-- Elements with class `only-glance` appear only in Research at a Glance,
-  `only-detailed` only in the Detailed Research Proposal; everything else appears in both.
+- The Short Proposal is the one block `<div class="only-glance" id="short">`. Keep it short
+  (one minute, two figures). All other sections have the class `only-detailed` (Full Proposal).
 - The figures are inline SVG inside `phd-proposal/index.html`, so text in them can be edited directly.
 - Name, supervisor and institution: see the HTML comment near the top of `phd-proposal/index.html`
   and the brand text in both pages' top bar.

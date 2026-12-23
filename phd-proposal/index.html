@@ -23,17 +23,14 @@
     <a class="back" href="../" title="Back to the homepage"><span aria-hidden="true">←</span> Home</a>
     <span style="margin-right:auto"></span>
     <nav class="seg" aria-label="Choose a version of the proposal">
-      <a href="#glance" id="go-glance" aria-current="page">Research at a Glance</a>
-      <a href="#detailed" id="go-detailed">Detailed Research Proposal</a>
+      <a href="#glance" id="go-glance" aria-current="page">Short Proposal</a>
+      <a href="#detailed" id="go-detailed">Full Proposal</a>
     </nav>
     <div class="tools">
       <button class="iconbtn" id="motion-btn" type="button" aria-pressed="false" title="Pause or play the animations"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><rect x="3" y="3" width="3.4" height="10" rx="1"/><rect x="9.6" y="3" width="3.4" height="10" rx="1"/></svg><span>Pause motion</span></button>
       <button class="iconbtn" id="theme-btn" type="button" aria-label="Switch light or dark theme" title="Light or dark"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 1.5a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13Zm0 1.6v9.8a4.9 4.9 0 0 1 0-9.8Z"/></svg></button>
     </div>
   </div>
-  <nav class="toc only-glance" aria-label="Sections">
-    <a href="#problem">The problem</a><a href="#why-attractor">Why attractors</a><a href="#contributions">Four contributions</a><a href="#approach">The idea</a><a href="#c1">Stronger diariser</a><a href="#plan">Training steps</a><a href="#fairness">Fairness</a><a href="#outcomes">Expected results</a><a href="#timeline">Timeline</a><a href="#references">References</a>
-  </nav>
   <nav class="toc only-detailed" aria-label="Sections">
     <a href="#problem">1 Introduction</a><a href="#d-objectives">2 Objectives</a><a href="#d-context">3 Research context</a><a href="#d-novelty">4 Innovation</a><a href="#approach">5 Methodology</a><a href="#plan">Training steps</a><a href="#fairness">Fairness</a><a href="#d-eval">Evaluation</a><a href="#d-risks">Risks</a><a href="#timeline">6 Work plan</a><a href="#d-prelim">Preliminary work</a><a href="#d-impact">Impact</a><a href="#references">References</a>
   </nav>
@@ -41,8 +38,96 @@
 </header>
 
 <main id="main">
+<!-- ================= SHORT PROPOSAL (one-minute read; two figures only) ================= -->
+<div class="only-glance" id="short">
+<section class="band sp-hero">
+  <div class="wrap">
+    <p class="eyebrow" data-reveal>PhD proposal · one-minute read</p>
+    <h1 data-reveal style="--d:1">Who said what?</h1>
+    <p class="lede" data-reveal style="--d:2">One compact model that finds the speakers in a meeting and writes down the words of each one.</p>
+    <p class="sp-by" data-reveal style="--d:3"><b>Nikhil Kumar</b> · MANAS Lab, IIT Mandi · Supervisors: <a href="https://faculty.iitmandi.ac.in/~padman/">Prof. Padmanabhan Rajan</a>, <a href="https://faculty.iitmandi.ac.in/~arnav/">Prof. Arnav Bhavsar</a></p>
+  </div>
+</section>
+
+<section class="band tint sp">
+  <div class="wrap">
+    <div class="sp-row" data-reveal>
+      <div><p class="eyebrow">The problem</p><h2>One speaker mistake ruins the transcript</h2>
+      <p>Today one model finds the speakers and a separate model writes the words. The second cannot repair the first.</p></div>
+      <div class="sp-num"><b>15.8% → 26.1%</b><span>word error of a leading system (SE-DiCoW) when perfect speaker labels are replaced by a real diariser<span class="cite">[<a href="#ref-sedicow" title="Polok, A., et al. (2026). SE-DiCoW: Self-enrolled diarization-conditioned Whisper. arXiv:2601.19194.">2</a>]</span></span></div>
+    </div>
+    <figure class="plate dia-wrap scope sp-flow" data-anim><svg class="dia" viewBox="19 229 282 152" role="img" aria-label="Speaker 1 talks, Speaker 2 overlaps and later says Agreed."><g class="pop" style="--i:4"><rect class="box" x="20" y="230" width="280" height="150" rx="12"/><text class="t" x="36" y="256">What people did</text><text x="36" y="295" style="fill:var(--s1);font-weight:600;font-size:12.5px">Spk 1</text><text x="36" y="339" style="fill:var(--s2);font-weight:600;font-size:12.5px">Spk 2</text><rect x="80" y="280" width="205" height="22" rx="5" fill="rgb(255 255 255/.05)"/><rect x="80" y="324" width="205" height="22" rx="5" fill="rgb(255 255 255/.05)"/><rect x="80.0" y="283" width="92" height="16" rx="4" fill="var(--s1)"/><rect x="147.64999999999998" y="327" width="96" height="16" rx="4" fill="var(--s2)"/><rect x="254.24999999999997" y="327" width="31" height="16" rx="4" fill="var(--s2)"/><text x="269.25" y="364" text-anchor="middle" style="fill:var(--soft);font-size:11.5px;font-weight:400">“Agreed.”</text>
+<text x="159.95" y="364" text-anchor="middle" style="fill:var(--soft);font-size:11.5px;font-weight:400">overlap</text>
+</g></svg><svg class="go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg><svg class="dia" viewBox="349 229 282 152" role="img" aria-label="The diariser misses the overlap (A) and gives Agreed to Speaker 1 (B)."><g class="pop" style="--i:5"><rect class="box" x="350" y="230" width="280" height="150" rx="12"/><text class="t" x="366" y="256">What the diariser found</text><text x="366" y="295" style="fill:var(--s1);font-weight:600;font-size:12.5px">Spk 1</text><text x="366" y="339" style="fill:var(--s2);font-weight:600;font-size:12.5px">Spk 2</text><rect x="410" y="280" width="205" height="22" rx="5" fill="rgb(255 255 255/.05)"/><rect x="410" y="324" width="205" height="22" rx="5" fill="rgb(255 255 255/.05)"/><rect x="410.0" y="283" width="92" height="16" rx="4" fill="var(--s1)"/><rect x="477.65" y="327" width="24" height="16" rx="4" fill="none" stroke="var(--bad)" stroke-width="1.6" stroke-dasharray="4 3"/><rect x="502.25" y="327" width="71" height="16" rx="4" fill="var(--s2)"/><rect x="584.25" y="283" width="31" height="16" rx="4" fill="var(--s1)" stroke="var(--bad)" stroke-width="2"/><text x="489.95" y="364" text-anchor="middle" style="fill:var(--bad);font-size:12px;font-weight:700">A: missed</text>
+<text x="615.0" y="318" text-anchor="end" style="fill:var(--bad);font-size:12px;font-weight:700">B: wrong speaker</text>
+</g></svg><svg class="go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg><svg class="dia" viewBox="679 229 282 152" role="img" aria-label="The transcript loses the words Yeah, I and puts Agreed under Speaker 1."><g class="pop" style="--i:6"><rect class="box" x="680" y="230" width="280" height="150" rx="12"/><text class="t" x="696" y="256">What the transcript says</text><text x="696" y="286" style="fill:var(--s1);font-weight:600;font-size:12.5px">Spk 1</text><text x="740" y="286" text-anchor="start" style="fill:var(--ink);font-size:12.5px;font-weight:400">So what do we do about the</text>
+<text x="740" y="304" style="fill:var(--ink);font-size:12.5px">budget? <tspan style="fill:var(--bad);font-weight:700">Agreed.</tspan></text><text x="696" y="338" style="fill:var(--s2);font-weight:600;font-size:12.5px">Spk 2</text><text x="740" y="338" style="fill:var(--ink);font-size:12.5px"><tspan style="fill:var(--bad);font-weight:700">[Yeah, I]</tspan> think we have to</text><text x="740" y="356" text-anchor="start" style="fill:var(--ink);font-size:12.5px;font-weight:400">cut it.</text>
+</g></svg></figure>
+  </div>
+</section>
+
+<section class="band sp">
+  <div class="wrap">
+    <div data-reveal><p class="eyebrow">The idea</p><h2>One shared encoder, two heads, trained together</h2></div>
+    <figure class="plate dia-wrap scope sp-model" data-anim>
+      <div class="scroll"><svg class="dia" viewBox="0 0 800 316" role="img" aria-label="Meeting audio enters one shared WavLM encoder with 12 layers. DiaPer reads it and finds the speakers. Its mask tells WavLM which speaker to follow. The ASR decoder then writes the words of that speaker. Gradients from both heads train WavLM, and the words also teach the diariser.">
+<defs><symbol id="wv2" viewBox="0 0 64 24"><g stroke-width="3" stroke-linecap="round"><path d="M4 9v6M10 5v14M16 8v8" stroke="var(--s1)"/><path d="M22 3v18M28 7v10M34 2v20" stroke="var(--s2)"/><path d="M40 6v12M46 9v6M52 4v16M58 10v4" stroke="var(--s3)"/></g></symbol><marker id="sm-f" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--faint)"/></marker><marker id="sm-c1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--c1)"/></marker><marker id="sm-c2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--c2)"/></marker><marker id="sm-c3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--c3)"/></marker></defs>
+<g class="pop" style="--i:0"><rect class="box" x="6" y="128" width="84" height="64" rx="12"/><use href="#wv2" x="20" y="138" width="56" height="21"/><text class="t" x="48" y="180" text-anchor="middle">Meeting</text></g>
+<g class="pop" style="--i:1"><rect class="box" x="130" y="82" width="270" height="156" rx="16" style="stroke:var(--ink)"/><text class="t" x="265" y="108" text-anchor="middle">One shared WavLM</text><rect x="146" y="122" width="16" height="62" rx="4" fill="#8fa3c8"/><rect x="166" y="122" width="16" height="62" rx="4" fill="#8fa3c8"/><rect x="186" y="122" width="16" height="62" rx="4" fill="#8fa3c8"/><rect x="206" y="122" width="16" height="62" rx="4" fill="#8fa3c8"/><rect x="226" y="122" width="16" height="62" rx="4" fill="var(--c2)"/><rect x="246" y="122" width="16" height="62" rx="4" fill="var(--c2)"/><rect x="266" y="122" width="16" height="62" rx="4" fill="var(--c2)"/><rect x="286" y="122" width="16" height="62" rx="4" fill="var(--c2)"/><rect x="306" y="122" width="16" height="62" rx="4" fill="var(--c2)"/><rect x="326" y="122" width="16" height="62" rx="4" fill="var(--c2)"/><rect x="346" y="122" width="16" height="62" rx="4" fill="var(--c2)"/><rect x="366" y="122" width="16" height="62" rx="4" fill="var(--c2)"/><text class="s" x="265" y="206" text-anchor="middle">12 layers, trained by both heads</text><text class="s" x="265" y="223" text-anchor="middle">at the same time</text></g>
+<g class="pop" style="--i:2"><rect class="box" x="500" y="24" width="150" height="64" rx="12" style="stroke:var(--c1);stroke-width:2"/><text class="t" x="575" y="53" text-anchor="middle">DiaPer</text><text class="s" x="575" y="71" text-anchor="middle">finds the speakers</text></g>
+<g class="pop" style="--i:3"><rect class="box" x="500" y="132" width="150" height="56" rx="12"/><text class="t" x="575" y="157" text-anchor="middle">Mask</text><text class="s" x="575" y="175" text-anchor="middle">one per speaker</text></g>
+<g class="pop" style="--i:4"><rect class="box" x="500" y="232" width="150" height="64" rx="12" style="stroke:var(--c2);stroke-width:2"/><text class="t" x="575" y="261" text-anchor="middle">ASR decoder</text><text class="s" x="575" y="279" text-anchor="middle">writes the words</text></g>
+<path class="arrow flow" d="M90 160H126" marker-end="url(#sm-f)"/>
+<path class="arrow flow" d="M300 82V46H496" marker-end="url(#sm-c1)" style="stroke:var(--c1);stroke-width:2.4;stroke-dasharray:none;animation:none"/>
+<path class="grad-flow" d="M500 68H330V78" fill="none" stroke="var(--c1)" stroke-width="1.8" marker-end="url(#sm-c1)"/>
+<path class="arrow flow" d="M575 88V128" marker-end="url(#sm-c1)" style="stroke:var(--c1);stroke-width:2.4;stroke-dasharray:none;animation:none"/>
+<path class="arrow flow" d="M500 160H404" marker-end="url(#sm-c2)" style="stroke:var(--c2);stroke-width:2.4;stroke-dasharray:none;animation:none"/>
+<text x="451" y="150" text-anchor="middle" style="fill:var(--c2);font-size:12px;font-weight:600">follow this</text>
+<text x="451" y="178" text-anchor="middle" style="fill:var(--c2);font-size:12px;font-weight:600">speaker</text>
+<path class="arrow flow" d="M330 238V274H496" marker-end="url(#sm-c2)" style="stroke:var(--c2);stroke-width:2.4;stroke-dasharray:none;animation:none"/>
+<path class="grad-flow" d="M500 252H360V242" fill="none" stroke="var(--c3)" stroke-width="1.8" marker-end="url(#sm-c3)"/>
+<path class="grad-flow" d="M630 132V92" fill="none" stroke="var(--c3)" stroke-width="1.8" marker-end="url(#sm-c3)"/>
+<text x="642" y="107" text-anchor="start" style="fill:var(--c3);font-size:12.5px;font-weight:600">words also teach</text>
+<text x="642" y="123" text-anchor="start" style="fill:var(--c3);font-size:12.5px;font-weight:600">the diariser</text>
+<path class="arrow flow" d="M650 46H684" marker-end="url(#sm-c1)" style="stroke:var(--c1);stroke-width:2.4;stroke-dasharray:none;animation:none"/>
+<text x="692" y="51" text-anchor="start" style="fill:var(--ink);font-size:14px;font-weight:650">who, when</text>
+<path class="arrow flow" d="M650 264H684" marker-end="url(#sm-c2)" style="stroke:var(--c2);stroke-width:2.4;stroke-dasharray:none;animation:none"/>
+<text x="692" y="269" text-anchor="start" style="fill:var(--ink);font-size:14px;font-weight:650">who said what</text>
+      </svg></div>
+      <p class="swipe-hint">Swipe sideways to see the whole figure.</p>
+      <div class="legend"><span><i style="border-color:var(--ink)"></i>solid: data</span><span><i style="border-color:var(--c3);border-top-style:dashed"></i>dashed: learning (gradients)</span></div>
+    </figure>
+  </div>
+</section>
+
+<section class="band tint sp">
+  <div class="wrap">
+    <div data-reveal><p class="eyebrow">What is new</p><h2>Four contributions</h2></div>
+    <div class="sp-four">
+      <div class="k1" data-reveal><b>C1</b><h3>Stronger diariser</h3><p>Bring DiaPer from 33.4% error to 17% or less on far-field meetings.<span class="cite">[<a href="#ref-han" title="Han, J., et al. (2025). Leveraging self-supervised learning for speaker diarization (DiariZen). Proc. ICASSP.">7</a>]</span></p></div>
+      <div class="k2" data-reveal style="--d:1"><b>C2</b><h3>Joint training</h3><p>Words and speakers learn from each other.</p></div>
+      <div class="k3" data-reveal style="--d:2"><b>C3</b><h3>Small model</h3><p>About six times fewer parameters than DiCoW with its diariser.</p></div>
+      <div class="k4" data-reveal style="--d:3"><b>C4</b><h3>Fairness</h3><p>Check who loses more words, and why.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band sp">
+  <div class="wrap">
+    <div data-reveal><p class="eyebrow">The plan · 4 years</p><h2>Diariser first, then the recogniser</h2></div>
+    <ol class="sp-plan" data-reveal>
+      <li class="k1"><small>Months 4–18</small><h3>1 · Train DiaPer</h3></li>
+      <li class="k2"><small>Months 13–33</small><h3>2 · Build the recogniser on it, train both</h3></li>
+      <li class="k4"><small>Months 28–42</small><h3>3 · Test hard cases and fairness</h3></li>
+    </ol>
+    <p class="sp-done" data-reveal><b>Already working:</b> DiaPer and ConBiMamba reproduced; DiCoW and SE-DiCoW running.</p>
+    <div class="sp-cta" data-reveal><a class="btn" href="#detailed">Read the Full Proposal <span class="arr" aria-hidden="true">→</span></a><span>All figures, method details, evaluation and references</span></div>
+  </div>
+</section>
+</div>
+
 <!-- ================= HERO ================= -->
-<section class="band p-hero" id="top">
+<section class="band p-hero only-detailed" id="top">
   <div class="wrap">
     <p class="eyebrow" data-reveal>PhD Research Proposal · Speech Technology</p>
     <h1 data-reveal style="--d:1">Who Said What: one compact network that finds the speakers and writes down their words</h1>
@@ -52,8 +137,7 @@
       <span><b>Duration</b> 48 months</span>
       <span><b>From</b> speaker diarisation</span><span><b>To</b> joint diarisation + ASR</span>
     </div>
-    <p class="view-note only-glance" data-reveal style="--d:4"><i></i>You are reading the short version. <a href="#detailed">Switch to the Detailed Research Proposal</a></p>
-    <p class="view-note only-detailed" data-reveal style="--d:4"><i style="background:var(--c2);box-shadow:0 0 0 4px var(--c2-t)"></i>You are reading the full proposal. <a href="#glance">Switch to Research at a Glance</a></p>
+    <p class="view-note only-detailed" data-reveal style="--d:4"><i style="background:var(--c2);box-shadow:0 0 0 4px var(--c2-t)"></i>You are reading the full proposal. <a href="#glance">Switch to the Short Proposal</a></p>
 
     <figure class="lanes scope" data-anim aria-label="Diagram: one recording with overlapping voices is split into one lane per speaker, each with its own transcript.">
       <div class="lane">
@@ -86,12 +170,11 @@
 </section>
 
 <!-- ================= 1 PROBLEM / INTRODUCTION ================= -->
-<section class="band tint" id="problem">
+<section class="band tint only-detailed" id="problem">
   <div class="wrap">
     <div class="head" data-reveal>
       <p class="eyebrow"><span class="only-detailed">1 · </span>The problem</p>
       <h2>Computers still struggle to say who said what</h2>
-      <p class="only-glance">Two systems have to work together: speech recognition finds the words, and speaker diarisation finds who spoke when. Most pipelines still run them one after the other.</p>
     </div>
 
     <div class="text only-detailed" data-reveal>
@@ -160,7 +243,7 @@
 </section>
 
 <!-- ================= WHY ATTRACTORS ================= -->
-<section class="band" id="why-attractor">
+<section class="band only-detailed" id="why-attractor">
   <div class="wrap">
     <div class="head" data-reveal>
       <p class="eyebrow">The key design choice</p>
@@ -226,7 +309,7 @@
 </section>
 
 <!-- ================= CONTRIBUTIONS ================= -->
-<section class="band tint" id="contributions">
+<section class="band tint only-detailed" id="contributions">
   <div class="wrap">
     <div class="head" data-reveal>
       <p class="eyebrow">What is new</p>
@@ -355,7 +438,7 @@
   </div>
 </section>
 <!-- ================= APPROACH: CASCADE VS UNIFIED ================= -->
-<section class="band" id="approach">
+<section class="band only-detailed" id="approach">
   <div class="wrap">
     <div class="head" data-reveal>
       <p class="eyebrow"><span class="only-detailed">5 · Research methodology · </span>The idea</p>
@@ -502,7 +585,7 @@
 </section>
 
 <!-- ================= C1: STRONGER DIAPER ================= -->
-<section class="band tint" id="c1">
+<section class="band tint only-detailed" id="c1">
   <div class="wrap">
     <div class="head" data-reveal>
       <p class="eyebrow" style="color:var(--c1)">Step 1 · Contribution C1</p>
@@ -538,7 +621,7 @@
 </section>
 
 <!-- ================= PLAN ================= -->
-<section class="band" id="plan">
+<section class="band only-detailed" id="plan">
   <div class="wrap">
     <div class="head" data-reveal>
       <p class="eyebrow">How the work unfolds</p>
@@ -628,20 +711,11 @@
       <figcaption><b>What learns when.</b> Read from left to right. DiaPer comes first, the decoder joins next, and the word loss is allowed to change DiaPer only after the recogniser has learned to follow a mask. If DER gets worse on the development set, α is lowered again.</figcaption>
     </figure>
 
-    <div class="only-glance">
-      <h3 data-reveal>Research questions</h3>
-      <div class="rqs">
-        <div class="rq" data-reveal><b>RQ1</b><p>Can an end-to-end attractor diariser match hybrid state of the art, while still handling three or more overlapping speakers?</p></div>
-        <div class="rq" data-reveal style="--d:1"><b>RQ2</b><p>Does one jointly trained network beat a cascade built from the same parts?</p></div>
-        <div class="rq" data-reveal style="--d:2"><b>RQ3</b><p>How small and how cheap can the model be, and how much accuracy does it lose?</p></div>
-        <div class="rq" data-reveal style="--d:3"><b>RQ4</b><p>Do diarisation errors hit some groups of speakers more than others, and does joint training reduce the gap?</p></div>
-      </div>
-    </div>
   </div>
 </section>
 
 <!-- ================= C4: FAIRNESS ================= -->
-<section class="band tint" id="fairness">
+<section class="band tint only-detailed" id="fairness">
   <div class="wrap">
     <div class="head" data-reveal>
       <p class="eyebrow" style="color:var(--c4)">Step 3 · Contribution C4</p>
@@ -804,25 +878,9 @@
   </div>
 </section>
 
-<!-- ================= OUTCOMES (glance) ================= -->
-<section class="band only-glance" id="outcomes">
-  <div class="wrap">
-    <div class="head" data-reveal>
-      <p class="eyebrow">Expected results</p>
-      <h2>What the project will deliver</h2>
-    </div>
-    <div class="cgrid">
-      <article class="cc k1" data-reveal><span class="badge">C1</span><h3>An open end-to-end diariser near state of the art</h3><p>Useful on its own as a trainable alternative to hybrid pipelines.</p></article>
-      <article class="cc k2" data-reveal style="--d:1"><span class="badge">C2</span><h3>Evidence on joint training</h3><p>Whether training together removes the gap between perfect and real diarisation.</p></article>
-      <article class="cc k3" data-reveal style="--d:2"><span class="badge">C3</span><h3>A smaller multi-speaker recogniser</h3><p>One shared encoder, with size and compute reported next to accuracy.</p></article>
-      <article class="cc k4" data-reveal style="--d:3"><span class="badge">C4</span><h3>A clear picture of fairness</h3><p>Which speaker groups lose more words, how much the diariser adds, and whether joint training helps.</p></article>
-    </div>
-    <p class="text" style="margin-top:26px" data-reveal><b>Why it matters.</b> Speaker-attributed transcripts are needed for meeting minutes, doctor–patient consultations, call centres, live captions for deaf and hard-of-hearing people, and court and parliament records. A compact model that needs no separate diariser can run on local hardware, which helps keep sensitive audio on site.</p>
-  </div>
-</section>
 
 <!-- ================= TIMELINE ================= -->
-<section class="band" id="timeline">
+<section class="band only-detailed" id="timeline">
   <div class="wrap">
     <div class="head" data-reveal>
       <p class="eyebrow"><span class="only-detailed">6 · Work plan · </span>Timeline</p>
@@ -903,7 +961,7 @@
 </section>
 
 <!-- ================= REFERENCES ================= -->
-<section class="band tint" id="references">
+<section class="band tint only-detailed" id="references">
   <div class="wrap">
     <div class="head"><p class="eyebrow">References</p><h2>References</h2><p>Numbers in square brackets in the text link here. Hover a number to see the source.</p></div>
     <ol class="refs">
@@ -954,17 +1012,12 @@
 </section>
 
 <!-- ================= CLOSING ================= -->
-<section class="band closing">
+<section class="band closing only-detailed">
   <div class="wrap">
-    <div class="only-glance" data-reveal>
-      <h2>Want the full picture?</h2>
-      <p class="text muted">The Detailed Research Proposal covers the research context, six objectives with measurable targets, the model part by part, the training stages, evaluation, risks, the task plan and preliminary results.</p>
-      <div class="cta-row"><a class="btn" href="#detailed">Read the Detailed Research Proposal <span class="arr" aria-hidden="true">→</span></a></div>
-    </div>
     <div class="only-detailed" data-reveal>
       <h2>In one sentence</h2>
       <p class="text muted">First train a strong DiaPer, then build the multi-speaker recogniser around it on one shared encoder, train both together, keep the model small, and check that it works for all groups of speakers.</p>
-      <div class="cta-row"><a class="btn ghost" href="#glance">Back to Research at a Glance</a><a class="btn" href="../">Homepage <span class="arr" aria-hidden="true">→</span></a></div>
+      <div class="cta-row"><a class="btn ghost" href="#glance">Back to the Short Proposal</a><a class="btn" href="../">Homepage <span class="arr" aria-hidden="true">→</span></a></div>
     </div>
     <p class="note">Numbers marked as targets are goals, not achieved results. Published numbers come from the cited papers; reproductions are our own.</p>
   </div>
